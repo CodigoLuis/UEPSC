@@ -24,6 +24,21 @@ video {
 	vertical-align: middle;
 }
 
+/* La imagen decorativa de Inicio no debe desbordar el contenedor. */
+.backgroundHomeDiv {
+	overflow: hidden;
+	max-width: 100%;
+}
+
+.backgroundHome {
+	max-width: 100%;
+}
+
+/* El buscador de proyectos se adapta a su columna en tableta y laptop. */
+.inputBuscador1 {
+	max-width: 100% !important;
+}
+
 .text_menu,
 .title_menu,
 h1, h2, h3, h4, h5 {

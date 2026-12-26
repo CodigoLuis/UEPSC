@@ -49,7 +49,7 @@ const AdminSC = () => {
 						typeMenu="2"
 					/>
 					: showMenu.complete === false ? null
-						: <ModalMenu showMenu={showMenu} changeShowMenu={changeShowMenu} />
+						: <ModalMenu showMenu={showMenu} routes={menuUserAdminSC} changeShowMenu={changeShowMenu} />
 				} 
 			
 				{/* contenido de la pagina */}

@@ -710,7 +710,8 @@ exports.searchPeriodsRoutesAndSectionsST = async (req, res) => {
                 res.json(arrayId)
 
             } else {
-                res.status(404).json({ "message": `No hay grupos registrados` })
+                // Una lista vacía es una respuesta válida, no un error 404.
+                res.json([])
             }
 
         });
@@ -944,7 +945,8 @@ exports.searchPeriodsRoutesAndSectionsOfTeacherST = async (req, res) => {
                 res.json(arrayId)
 
             } else {
-                res.status(404).json({ "message": `No hay grupos registrados` })
+                // Una lista vacía es una respuesta válida, no un error 404.
+                res.json([])
             }
 
         });

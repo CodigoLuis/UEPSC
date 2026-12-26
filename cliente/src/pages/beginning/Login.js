@@ -36,12 +36,12 @@ const Login = () => {
 
 			if(type === "admin_st") {
 
-				navigate("/profesor_proyecto_st/home")
+				navigate("/admin_st/home")
 			}
 
 			if(type === "admin_sc") {
 
-				navigate("/profesor_proyecto_sc/home")
+				navigate("/admin_sc/home")
 			}
 
 			if(type === "admin") {

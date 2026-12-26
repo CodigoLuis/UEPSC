@@ -57,9 +57,12 @@ const AuthState = props => {
 
         const token = JSON.parse(localStorage.getItem('token'));
 
-        if (token) {
-            tokenAuth(token.token);
+        // Sin sesión guardada no se consulta el servidor (evita 401 innecesarios).
+        if (!token || !token.token) {
+            return;
         }
+
+        tokenAuth(token.token);
 
         try {
 
@@ -72,18 +75,12 @@ const AuthState = props => {
 
         } catch (error) {
 
-            console.log(error.response);
-
-            // return MySwal.fire({
-            //     title: <p>{error.response.data.message}</p>,
-            //     confirmButtonText: "Aceptar",
-            //     showConfirmButton: false,
-            //     timer: 3000,
-            //     timerProgressBar: true,
-            //     toast: true,
-            //     icon: "error",
-            //     position: "bottom-end",
-            // });
+            if (error.response && error.response.status === 401) {
+                // Sesión vencida o inválida: se descarta sin ruido en consola.
+                localStorage.removeItem('token');
+            } else {
+                console.warn('No se pudo validar la sesión:', error.message);
+            }
           
         }
     }

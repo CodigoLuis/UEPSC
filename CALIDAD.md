@@ -207,19 +207,41 @@ producción de Vite. Comando: `npm run test:e2e`.
 | `npm run build` | Correcto en 3,7 s, sin advertencias |
 | Verificación posterior | Vitest **11/11**, ESLint **0/0**, Playwright **4/4**, sin desborde en móvil |
 
+### 13. Revisión de consola del navegador (26/12/2026)
+
+Recorrido con Chrome real sobre `vite preview`: inicio de sesión, pantallas de los cuatro
+roles (admin, admin_st, admin_sc, docente_st), páginas públicas y pantalla del operador.
+
+| Hallazgo | Corrección |
+|---|---|
+| 401 repetidos de `/api/session/user` en el login sin sesión | `authState.js` no consulta el servidor sin token; un 401 con sesión vencida se limpia sin ruido |
+| 404 en consola al abrir Grupos sin grupos registrados | `groupControllers.js` responde `[]` con estado 200 |
+| Error de JavaScript en admin_st, admin_sc y docente_st al abrir el menú en pantallas ≤ 900 px (`ModalMenu` recibía `routes` indefinido) | Se pasa `routes={menuUser…}` a `ModalMenu` en `AdminST`, `AdminSC` y `TeacherST` |
+| Desborde horizontal de 3 px en Inicio (imagen decorativa) | `overflow: hidden` en `.backgroundHomeDiv` y `max-width: 100%` en `.backgroundHome` |
+| Desborde de 9 px en Proyectos ST/SC a 785 px (buscador de 300 px) | `.inputBuscador1 { max-width: 100% }` en `responsive.css` |
+| Redirecciones de login a rutas inexistentes (`/profesor_proyecto_*`) | Corregidas a `/admin_st/home` y `/admin_sc/home` |
+| Verificación | Consola limpia (0 errores, 0 advertencias) en todas las rutas revisadas; sin desborde horizontal. Vitest **11/11**, servidor **6/6**, ESLint **0/0**, Playwright **4/4** (sobre base limpia) |
+
+**Observaciones no bloqueantes:** al recargar con F5 una ruta privada, la aplicación vuelve a
+`/admin/home` porque `ProtectedRoute` redirige mientras valida la sesión; el 401 de un login
+con credenciales inválidas queda en consola porque es la respuesta esperada del servidor.
+
 ---
 
 ## Pendientes priorizados
 
-1. **Actualizar dependencias** con vulnerabilidades conocidas: `jsonwebtoken` 8 → 9,
+1. **Recargar en ruta privada:** al pulsar F5 se pierde la ruta y se vuelve a `/admin/home`.
+   Corregir `ProtectedRoute` y `authState` para distinguir "validando sesión" de "sin sesión".
+2. **Unificar las vistas duplicadas por rol** (`userAdmin`, `userAdminSC`, `userAdminST`,
+   `userTeacherST`) en componentes reutilizables.
+3. **Actualizar dependencias** con vulnerabilidades conocidas: `jsonwebtoken` 8 → 9,
    `multer` 1 → 2, `axios` 1.2 → última, `pdfkit` y `pg` actuales.
-2. **Quitar duplicación del cliente** y migrar de CRA a Vite.
-3. **Resolver advertencias de ESLint del cliente** (propiedades `style` con texto y
-   dependencias de hooks en `ProtectedRoute`).
 4. **Esquema de base de datos:** ya declara 32 llaves foráneas; falta revisar índices y
    optimizar las consultas más pesadas.
-5. **Pruebas de integración** automatizadas de la API con una base de datos de prueba.
-6. **Pruebas de interfaz automatizadas** (Playwright) para los flujos y anchos revisados.
+5. **Pruebas de integración** automatizadas de la API con una base de datos de prueba y
+   ampliar Playwright a flujos con datos (grupos con integrantes, proyectos, reportes).
+6. **Prefetch de rutas frecuentes** tras el login y valorar guardar el token en cookie
+   `httpOnly`.
 
 ---
 
@@ -227,5 +249,5 @@ producción de Vite. Comando: `npm run test:e2e`.
 
 Esta iteración cierra los riesgos críticos detectados para publicar el código con
 seguridad básica (secretos, `.env`, subidas y errores no controlados). La aplicación
-conserva deuda técnica propia de un primer proyecto (duplicación de vistas, CRA,
-dependencias antiguas); está documentada y priorizada para las siguientes fases.
+conserva deuda técnica propia de un primer proyecto (duplicación de vistas, dependencias
+antiguas); está documentada y priorizada para las siguientes fases.

@@ -242,13 +242,16 @@ usan parámetros (`$1`, `$2`, …), no concatenación de SQL.
    o manteniendo el token en memoria con refresh.
 4. **Esquema de base de datos:** tiene 32 llaves foráneas declaradas; conviene revisar
    índices y planes de consulta de las consultas más pesadas.
-5. **Pruebas:** hay 11 pruebas de interfaz del cliente y 6 unitarias del servidor; faltan
-   pruebas de integración de la API con base de datos de prueba y E2E (Playwright) en
-   dispositivo real.
+5. **Pruebas:** hay 11 pruebas de interfaz del cliente (Vitest), 6 unitarias del servidor y
+   4 E2E con Playwright (escritorio y móvil, sobre el build de producción); faltan pruebas
+   de integración de la API con base de datos de prueba y ampliar los E2E a flujos con datos.
 6. **Archivos públicos:** las subidas se sirven de forma estática. Si el sistema se
    despliega, conviene servirlas mediante una ruta autenticada.
 7. **Dependencias antiguas:** actualizar axios, jsonwebtoken (v9), multer (v2), pdfkit y
    pg en una rama aparte y verificar cada cambio.
+8. **Recargar en una ruta privada (F5):** la aplicación redirige a `/admin/home` porque
+   `ProtectedRoute` no distingue entre "validando sesión" y "sin sesión". Corregir el estado
+   inicial de `authState` y `ProtectedRoute`.
 
 ---
 
