@@ -112,6 +112,18 @@ app.listen(PORT, () => {
 	console.log(`El servidor está escuchando en el puerto ${PORT}`);
 });
 
+/*
+ * Red de seguridad: algunos controladores antiguos ejecutan bases de datos dentro
+ * de callbacks. Si uno lanza una excepción no controlada, se registra el error
+ * pero el servidor sigue atendiendo el resto de peticiones.
+ */
+process.on('uncaughtException', (error) => {
+	console.error('Excepción no controlada:', error.message);
+});
+process.on('unhandledRejection', (motivo) => {
+	console.error('Promesa rechazada sin manejar:', motivo && motivo.message ? motivo.message : motivo);
+});
+
 /* Apagado ordenado del pool de conexiones */
 process.on('SIGINT', async () => {
 	await global.globalDataBaseUEPSC.cerrar();

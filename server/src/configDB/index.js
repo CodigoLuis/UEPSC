@@ -43,10 +43,12 @@ DB.prototype.getData = async function (Query, Data, callback) {
   }
   try {
     const resultado = await obtenerPool().query(Query, Data || []);
-    callback(resultado.rows);
+    // Se difiere el callback para que el código que espera la consulta termine de
+    // inicializar sus funciones antes de que el callback las use.
+    setImmediate(() => callback(resultado.rows));
   } catch (error) {
     console.error('Error al ejecutar consulta en PostgreSQL:', error.message);
-    callback([]);
+    setImmediate(() => callback([]));
   }
 };
 

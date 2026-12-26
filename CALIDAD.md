@@ -111,6 +111,38 @@ Se añadió `cliente/src/styles/responsive.css` y se eliminó `min-width: 900px`
 | Pantalla de inicio sin sesión en los 8 anchos | 0 px de desborde |
 | Preferencia `prefers-reduced-motion` | Animaciones reducidas |
 
+### 7. Prueba integral de funciones (26/12/2026)
+
+Se ejecutó una prueba de integración por HTTP contra el servidor real, PostgreSQL y la
+API simulada, recorriendo todos los roles y módulos: **65 comprobaciones, 65 correctas**.
+
+| Módulo | Casos probados | Resultado |
+|---|---|---|
+| Salud y sesión | `/api/salud`, login de operador, tipos de usuario, crear/listar/editar usuario, duplicado rechazado, login de los 4 roles, sesión, 401/400/404 | Correcto |
+| Catálogos y opciones | Municipios, parroquias, tipos de proyecto, líneas, crear/editar comunidad, consejo comunal y metodología | Correcto |
+| Grupos ST | Crear, estudiante repetido rechazado, opciones de filtros (admin y docente), grupos sin proyecto, buscar grupo, editar agregando estudiante | Correcto |
+| Proyectos ST | Crear, buscar, grupos con proyecto, editar, avances, buscador, proyecto para defensa, subida válida/rechazada/ruta saneada, defensa, finalizados, datos completos admin y público, nuevo ID, registro completo | Correcto |
+| Grupos y proyectos SC | Crear con período nuevo, opciones/edición de período, grupos sin proyecto, crear/buscar/editar proyecto, subir archivo, finalizar, consultas posteriores, convalidación | Correcto |
+| Reportes | Formato 1 y 3 (Excel ~138 KB), formato 2 (JSON), descarga de formato 2 (PDF ~62 KB), formato 4 (Excel ~93 KB) | Correcto |
+| Rechazos y seguridad | Sin token 401, token inválido 401, JSON roto 400, ruta inexistente 404, archivo `.html` rechazado, `../../evil` saneado, límite de intentos 429 | Correcto |
+
+**Defectos reales encontrados y corregidos durante la prueba**
+
+1. El servidor se caía al registrar un proyecto completo con `datoArchivos` vacío
+   (índice `-1`). Se agregaron guardas para listas vacías de archivos y jurados.
+2. Los reportes fallaban con `Cannot access 'functionProyecto' before initialization`
+   al usar `await` sobre el acceso a datos. Se difirió el callback de `configDB` con
+   `setImmediate` y se añadió red de seguridad para promesas/excepciones no controladas.
+3. `editProjectSC` fallaba si no se enviaba `datoArchivos`. Se validó y se respondió 500
+   en el `catch` en lugar de dejar la petición colgada.
+4. La convalidación SC insertaba el grupo sin `id_registrado_por` y con un período
+   inexistente. Se resolvió/creó el período y se guardó el usuario registrador.
+5. El descargador de formato 2 no valida el parámetro `data` y deja la petición colgada
+   si no es JSON. **Pendiente** de corrección.
+
+> La base de datos local se reinició al terminar (solo esquema y operador inicial) y se
+> eliminaron los archivos subidos durante las pruebas.
+
 ---
 
 ## Pendientes priorizados

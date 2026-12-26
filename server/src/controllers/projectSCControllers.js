@@ -34,6 +34,10 @@ exports.createProjectSC = async (req, res) => {
         // agrego los archivos del proyecto sc
         const functionArchivosSC = async () => {
 
+            if (!Array.isArray(datoArchivos) || datoArchivos.length === 0) {
+                return res.json({ "message": `Proyecto Registrado con éxito` });
+            }
+
             await Database.getData("SELECT * FROM archivos_sc WHERE id = $1 ", [uniqueIdArchivo], async function (resdb) {
 
                 if (resdb && resdb.length >= 1) {
@@ -257,7 +261,7 @@ exports.editProjectSC = async (req, res) => {
             // editar los archivos de sc
             const functionArchivoSC = async () => {
 
-                if (!!datoArchivos.add && !!datoArchivos.delete) {
+                if (datoArchivos && !!datoArchivos.add && !!datoArchivos.delete) {
 
                     let lengthStart = datoArchivos.add.length;
                     let start = 0;
@@ -353,6 +357,7 @@ exports.editProjectSC = async (req, res) => {
 
     } catch (error) {
         console.log(error);
+        res.status(500).json({ "message": "Error al editar el proyecto" });
     }
 
 }
@@ -396,6 +401,10 @@ exports.lastSavedProjectDataSC = async (req, res) => {
 
             // agrego los archivos finales del proyecto sc
             const functionArchivosSC = async () => {
+
+                if (!Array.isArray(datoArchivos) || datoArchivos.length === 0) {
+                    return res.json({ "message": `Registro final del proyecto, exitoso` });
+                }
 
                 await Database.getData("SELECT * FROM archivos_sc WHERE id = $1 ", [uniqueIdArchivo], async function (resdb) {
 
@@ -548,6 +557,19 @@ exports.projectValidation = async (req, res) => {
 
     try {
 
+        // Resuelve el período: usa el indicado, lo busca por nombre o lo crea
+        let idPeriodo = periodo && periodo.id ? periodo.id : null;
+        if (!idPeriodo && periodo && periodo.nombre) {
+            const filas = await new Promise((resolve) => Database.getData("SELECT id FROM periodo WHERE nombre = $1", [periodo.nombre], resolve));
+            if (filas && filas.length >= 1) {
+                idPeriodo = filas[0].id;
+            } else {
+                idPeriodo = uniqueId00;
+                await new Promise((resolve) => Database.getData("INSERT INTO periodo(id, pnf, nombre, fecha) VALUES($1, $2, $3, $4)", [idPeriodo, req.usuario.pnf, periodo.nombre, today], resolve));
+            }
+        }
+        if (!idPeriodo) idPeriodo = uniqueId00;
+
         const functionStart = async () => {
 
             await Database.getData("SELECT * FROM grupos_sc WHERE id = $1 ", [uniqueId1], async function (resdb) {
@@ -558,7 +580,7 @@ exports.projectValidation = async (req, res) => {
                     await functionStart();
                 } else {
 
-                    await Database.getData("INSERT INTO grupos_sc(id, id_periodo, estado, accion_fin, fecha_inicio, fecha_fin) VALUES($1, $2, $3, $4, $5, $6)", [uniqueId1, uniqueId00, grupo.estado, null, today, null], async function (resdb1) {
+                    await Database.getData("INSERT INTO grupos_sc(id, id_periodo, estado, accion_fin, fecha_inicio, fecha_fin, id_registrado_por) VALUES($1, $2, $3, $4, $5, $6, $7)", [uniqueId1, idPeriodo, grupo.estado, null, today, null, req.usuario.id], async function (resdb1) {
 
                         // añadir un tutor academico al grupo
                         const functionTutorAcademico = async () => {
@@ -613,6 +635,13 @@ exports.projectValidation = async (req, res) => {
 
                                                                                 // agrego los archivos de la convalidacion del proyecto de SC
                                                                                 const functionArchivosSC = async () => {
+
+                                                                                    if (!Array.isArray(datoArchivos) || datoArchivos.length === 0) {
+                                                                                        const existentes = await new Promise((resolve) => Database.getData("SELECT * FROM convalidacion WHERE id = $1", [uniqueId6], resolve));
+                                                                                        if (existentes && existentes.length >= 1) uniqueId6 = await uuid.v4();
+                                                                                        await new Promise((resolve) => Database.getData("INSERT INTO convalidacion(id, estado, id_proyecto_sc, id_proyecto_st) VALUES($1, $2, $3, $4)", [uniqueId6, true, uniqueId4, id], resolve));
+                                                                                        return res.json({ "message": `Registro de la convalidacion del proyecto, exitoso` });
+                                                                                    }
 
                                                                                     await Database.getData("SELECT * FROM archivos_sc WHERE id = $1 ", [uniqueId5], async function (resdb006) {
 
@@ -718,51 +747,10 @@ exports.projectValidation = async (req, res) => {
 
         }
 
+        // El período ya fue resuelto o creado al inicio de esta función.
         const functionInit00 = async () => {
-
-            // si el periodo ya existe 
-            if (periodo.id != null && periodo.id != "" && periodo.id != undefined) {
-
-                uniqueId00 = periodo.id;
-
-                functionStart();
-
-            } else {
-                // si periodo no existe
-                await Database.getData("SELECT * FROM periodo WHERE nombre = $1 ", [periodo.nombre], async function (resdb00) {
-
-                    if (resdb00 && resdb00.length >= 1) {
-
-                        return res.status(400).json({ "message": "El nombre del período ya esta en uso" });
-
-                    } else {
-
-                        await Database.getData("SELECT * FROM periodo WHERE id = $1 ", [uniqueId00], async function (resdb001) {
-
-                            if (resdb001 && resdb001.length >= 1) {
-
-                                uniqueId00 = await uuid.v4();
-                                functionInit00();
-
-                            } else {
-
-                                await Database.getData("INSERT INTO periodo(id, pnf, nombre, fecha) VALUES($1, $2, $3, $4)", [uniqueId00, req.usuario.pnf, periodo.nombre, today], async function (resdb002) {
-
-                                    functionStart();
-
-                                });
-
-                            }
-
-                        });
-
-                    }
-
-                });
-
-            }
-
-        }
+            functionStart();
+        };
 
         functionInit00();
 

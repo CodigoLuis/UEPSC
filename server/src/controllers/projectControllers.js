@@ -617,6 +617,10 @@ exports.saveDefenseData = async (req, res) => {
                         // agrego los archivos del proyecto
                         const functionArchivosST = async () => {
 
+                            if (!Array.isArray(datoArchivos) || datoArchivos.length === 0) {
+                                return true;
+                            }
+
                             await Database.getData("SELECT * FROM archivos_st WHERE id = $1 ", [uniqueIdArchivo], async function (resdb) {
 
                                 if (resdb && resdb.length >= 1) {
@@ -1242,6 +1246,10 @@ exports.registerCompleteProjectST = async (req, res) => {
                             // agrego los archivos del proyecto
                             const functionArchivosST = async () => {
 
+                                if (!Array.isArray(datoArchivos) || datoArchivos.length === 0) {
+                                    return true;
+                                }
+
                                 await Database.getData("SELECT * FROM archivos_st WHERE id = $1 ", [uniqueIdArchivo], async function (resdb) {
 
                                     if (resdb && resdb.length >= 1) {
@@ -1283,6 +1291,10 @@ exports.registerCompleteProjectST = async (req, res) => {
 
                                 // agrego los jurados de la defensa del proyecto
                                 const functionJurado = async () => {
+
+                                    if (!Array.isArray(jurados) || jurados.length === 0) {
+                                        return true;
+                                    }
 
                                     await Database.getData("SELECT * FROM jurado WHERE id = $1 ", [uniqueIdJurado], async function (resdb) {
 
