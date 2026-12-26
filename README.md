@@ -136,19 +136,23 @@ npm.cmd test        # node --test: 6 pruebas (seguridad y limitador de intentos)
 
 ```powershell
 cd cliente
-npm.cmd test        # Vitest: 3 suites, 11 pruebas
+npm.cmd test        # Vitest: 4 suites, 14 pruebas
 npm.cmd run lint    # ESLint: 0 errores y 0 advertencias
-npm.cmd run build   # Vite: compilación de producción en ~4 s
-npm.cmd run test:e2e  # Playwright: 4 pruebas E2E con Chrome instalado
+npm.cmd run build   # Vite: compilación de producción en ~3 s
+npm.cmd run test:e2e  # Playwright: 5 pruebas E2E con Chrome instalado
 ```
 
 > `test:e2e` levanta automáticamente `apiPrueba`, el servidor y `vite preview` (si no están
 > corriendo) y crea un usuario de prueba vía API. Requiere la base `CEPSC` con el esquema
 > cargado y el operador inicial definido en `server/.env`.
 
-Resultado actual: **3 suites, 11 pruebas en verde** (`ComponentInput`,
-`ComponentTextarea` y `ProtectedRoute`). Verificación estática con ESLint:
+Resultado actual: **4 suites, 14 pruebas en verde** (`ComponentInput`,
+`ComponentTextarea`, `ProtectedRoute` y `authReducer`). Verificación estática con ESLint:
 **0 errores y 0 advertencias**.
+
+Las pantallas compartidas por los cuatro roles viven en `cliente/src/pages/comunes/` y
+reciben la prop `rol` (`admin`, `admin_st`, `admin_sc`, `docente_st`), que define las rutas
+base de navegación y las variantes de comportamiento.
 
 > La configuración de ESLint desactiva reglas heredadas que no aplican a este código:
 > `react/style-prop-object` (los componentes propios usan la prop `style` como clase),
@@ -232,26 +236,22 @@ usan parámetros (`$1`, `$2`, …), no concatenación de SQL.
 
 ## Limitaciones conocidas y siguientes pasos
 
-1. **Duplicación de páginas en el cliente:** hay versiones repetidas por rol
-   (`userAdmin`, `userAdminSC`, `userAdminST`, `userTeacherST`). Conviene unificarlas en
-   componentes por rol.
-2. **Paquete del cliente:** dividido por ruta con `import()` dinámico. La carga inicial pasó
-   de 878 kB (198 kB gzip) a 72 kB + 335 kB de librerías (118 kB gzip) repartidas en 72
-   chunks. Se puede añadir prefetch de las rutas más usadas.
-3. **Token en `localStorage`:** reduce la exposición a XSS migrando a cookie `httpOnly`
+1. **Paquete del cliente:** dividido por ruta con `import()` dinámico. La carga inicial pasó
+   de 878 kB (198 kB gzip) a ~68 kB de aplicación + ~327 kB de librerías (~116 kB gzip) y las
+   pantallas compartidas por rol reducen el total de 72 a 37 chunks y de 883 a 641 kB. Se
+   puede añadir prefetch de las rutas más usadas.
+2. **Token en `localStorage`:** reduce la exposición a XSS migrando a cookie `httpOnly`
    o manteniendo el token en memoria con refresh.
-4. **Esquema de base de datos:** tiene 32 llaves foráneas declaradas; conviene revisar
+3. **Esquema de base de datos:** tiene 32 llaves foráneas declaradas; conviene revisar
    índices y planes de consulta de las consultas más pesadas.
-5. **Pruebas:** hay 11 pruebas de interfaz del cliente (Vitest), 6 unitarias del servidor y
-   4 E2E con Playwright (escritorio y móvil, sobre el build de producción); faltan pruebas
-   de integración de la API con base de datos de prueba y ampliar los E2E a flujos con datos.
-6. **Archivos públicos:** las subidas se sirven de forma estática. Si el sistema se
+4. **Pruebas:** hay 14 pruebas de interfaz del cliente (Vitest), 6 unitarias del servidor y
+   5 E2E con Playwright (escritorio y móvil, incluida la recarga en ruta privada); faltan
+   pruebas de integración de la API con base de datos de prueba y ampliar los E2E a flujos
+   con datos (grupos con integrantes, proyectos, reportes).
+5. **Archivos públicos:** las subidas se sirven de forma estática. Si el sistema se
    despliega, conviene servirlas mediante una ruta autenticada.
-7. **Dependencias antiguas:** actualizar axios, jsonwebtoken (v9), multer (v2), pdfkit y
+6. **Dependencias antiguas:** actualizar axios, jsonwebtoken (v9), multer (v2), pdfkit y
    pg en una rama aparte y verificar cada cambio.
-8. **Recargar en una ruta privada (F5):** la aplicación redirige a `/admin/home` porque
-   `ProtectedRoute` no distingue entre "validando sesión" y "sin sesión". Corregir el estado
-   inicial de `authState` y `ProtectedRoute`.
 
 ---
 

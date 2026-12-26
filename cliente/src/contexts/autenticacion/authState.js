@@ -1,4 +1,4 @@
-import React, { useReducer } from 'react';
+import React, { useReducer, useRef } from 'react';
 import AuthContext from './authContext';
 import AuthReducer from './authReducer';
 
@@ -21,12 +21,19 @@ const AuthState = props => {
 
     const [state, dispatch] = useReducer(AuthReducer, initialState);
 
+    // La sesión guardada se valida una sola vez al cargar la aplicación.
+    const validacionIniciada = useRef(false);
+
     // Cuando el usuario inicia sesión
     const logIn = async data => {
 
         try {
            
             const result = await clienteAxios.post(`/auth/session`, data);
+
+            // Deja el token en las cabeceras para las peticiones posteriores al login.
+            tokenAuth(result.data.token);
+
             dispatch({
                 type: "SUCCESSFUL_LOGIN",
                 payload: result.data
@@ -55,10 +62,16 @@ const AuthState = props => {
     // Retorna el usuario autenticado
     const authenticatedUser = async () => {
 
+        if (validacionIniciada.current) {
+            return;
+        }
+        validacionIniciada.current = true;
+
         const token = JSON.parse(localStorage.getItem('token'));
 
         // Sin sesión guardada no se consulta el servidor (evita 401 innecesarios).
         if (!token || !token.token) {
+            dispatch({ type: "NO_SESSION" });
             return;
         }
 
@@ -81,7 +94,9 @@ const AuthState = props => {
             } else {
                 console.warn('No se pudo validar la sesión:', error.message);
             }
-          
+
+            // La validación terminó sin sesión: se libera la ruta para mostrar el login.
+            dispatch({ type: "NO_SESSION" });
         }
     }
 

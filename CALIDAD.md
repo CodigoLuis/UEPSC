@@ -83,7 +83,7 @@ Pruebas incluidas en `server/test/`:
 | Criterio | Evaluación |
 |---|---|
 | Separación de responsabilidades | Rutas, controladores, middlewares y acceso a datos separados |
-| Duplicación | Alta en páginas del cliente (versiones por rol copiadas) y en controladores de reportes |
+| Duplicación | Alta en páginas del cliente (versiones por rol copiadas) y en controladores de reportes; las páginas por rol se unificaron en la sección 14 |
 | Documentación | `README.md` reescrito; utilidades de seguridad con JSDoc |
 | Tamaño de archivos | Hay controladores de reportes de más de 100 KB; se recomienda dividirlos por tipo de reporte |
 
@@ -222,32 +222,59 @@ roles (admin, admin_st, admin_sc, docente_st), páginas públicas y pantalla del
 | Redirecciones de login a rutas inexistentes (`/profesor_proyecto_*`) | Corregidas a `/admin_st/home` y `/admin_sc/home` |
 | Verificación | Consola limpia (0 errores, 0 advertencias) en todas las rutas revisadas; sin desborde horizontal. Vitest **11/11**, servidor **6/6**, ESLint **0/0**, Playwright **4/4** (sobre base limpia) |
 
-**Observaciones no bloqueantes:** al recargar con F5 una ruta privada, la aplicación vuelve a
-`/admin/home` porque `ProtectedRoute` redirige mientras valida la sesión; el 401 de un login
-con credenciales inválidas queda en consola porque es la respuesta esperada del servidor.
+**Observaciones no bloqueantes:** al recargar con F5 una ruta privada se perdía la ruta
+(resuelto en la sección 14); el 401 de un login con credenciales inválidas queda en consola
+porque es la respuesta esperada del servidor.
+
+### 14. Recarga en rutas privadas (F5) y unificación de páginas por rol (26/12/2026)
+
+**Recarga (F5) en rutas privadas**
+
+| Acción | Resultado |
+|---|---|
+| `authState.js` | Nuevo estado `NO_SESSION` (`authenticated: false`); `authenticatedUser` valida la sesión guardada una sola vez y deja el token en las cabeceras al iniciar sesión |
+| `ProtectedRoute.js` | Mientras `authenticated === null` muestra «Cargando…» en lugar de redirigir; solo valida si aún no hay resultado |
+| Recarga en `/admin/st/groups`, `/admin/st/reports_sc`, `/admin_sc/reports_sc`, `/teacher_st/create_group`, `/teacher_st/proyecto_sc` | Conserva la ruta, un solo `GET /api/session/user`, consola limpia |
+| Sin sesión o con token vencido en ruta privada | Redirige al login y limpia el token |
+| `AvanzarST` y `DefenderST` sin datos previos (F5) | Muestran «Sin datos para mostrar» con botón para volver a la lista, en vez de fallar por contexto vacío |
+| Pruebas añadidas | `ProtectedRoute` (espera, sesión, roles), `authReducer` y E2E «al recargar una ruta privada se conserva la pantalla» |
+
+**Unificación de páginas duplicadas por rol**
+
+Se creó `cliente/src/pages/comunes/` con 19 componentes compartidos (`LayoutRol`, `Inicio`,
+`SinDatos`, 9 pantallas ST y 7 pantallas SC) y el ayudante `roles.js`. Cada pantalla recibe
+la prop `rol` y calcula su ruta base con `baseDeRol(rol, área)`.
+
+| Aspecto | Antes | Después |
+|---|---|---|
+| Archivos de páginas de rol | 48 archivos duplicados en 4 carpetas (`userAdmin`, `userAdminST`, `userAdminSC`, `userTeacherST`) | 19 componentes compartidos + `roles.js` (sin carpetas por rol) |
+| Diferencias unificadas | Copias con rutas de navegación propias | `rol` decide la ruta base (`/admin/st`, `/admin_st`, `/teacher_st`, `/admin/sc`, `/admin_sc`) |
+| Variantes por rol conservadas | — | Docente en `CrearGrupoST` (solo su propia sección y reintentos), `ProyectosST` (modal y datos según rol), docente en `GruposST` (opciones de su rol) |
+| Errores corregidos al unificar | Docente navegaba a `/admin/st/...`; «Edotar grupo»; validación de lugar/veredicto de defensa usaba la expresión del título; `selectParraquia` al limpiar comunidad | Rutas del docente a `/teacher_st/...`, «Editar grupo», validaciones correctas, estado de comunidad/consejo correcto |
+| Chunks JS del build | 72 archivos, 883 kB | 37 archivos, 641 kB (vendor 327 kB, app 67 kB) |
+| Verificación | — | Vitest **4 suites, 14/14**, ESLint **0/0**, servidor **6/6**, Playwright **5/5**, consola limpia y 0 desborde en los 4 roles |
 
 ---
 
 ## Pendientes priorizados
 
-1. **Recargar en ruta privada:** al pulsar F5 se pierde la ruta y se vuelve a `/admin/home`.
-   Corregir `ProtectedRoute` y `authState` para distinguir "validando sesión" de "sin sesión".
-2. **Unificar las vistas duplicadas por rol** (`userAdmin`, `userAdminSC`, `userAdminST`,
-   `userTeacherST`) en componentes reutilizables.
-3. **Actualizar dependencias** con vulnerabilidades conocidas: `jsonwebtoken` 8 → 9,
-   `multer` 1 → 2, `axios` 1.2 → última, `pdfkit` y `pg` actuales.
-4. **Esquema de base de datos:** ya declara 32 llaves foráneas; falta revisar índices y
+1. **Actualizar dependencias** con vulnerabilidades conocidas: `jsonwebtoken` 8 → 9,
+   `multer` 1 → 2, `axios` 1.2 → última, `pdfkit`, `pg` y `express-validator`/`validator`.
+2. **Esquema de base de datos:** ya declara 32 llaves foráneas; falta revisar índices y
    optimizar las consultas más pesadas.
-5. **Pruebas de integración** automatizadas de la API con una base de datos de prueba y
+3. **Pruebas de integración** automatizadas de la API con una base de datos de prueba y
    ampliar Playwright a flujos con datos (grupos con integrantes, proyectos, reportes).
-6. **Prefetch de rutas frecuentes** tras el login y valorar guardar el token en cookie
-   `httpOnly`.
+4. **Seguridad del cliente:** guardar el token en cookie `httpOnly` o en memoria con refresh.
+5. **Prefetch de rutas frecuentes** tras el login.
+6. **Duplicación restante:** controladores de reportes del servidor y componentes auxiliares
+   (`ModalProjectST` / `ModalProjectSTAdmin`, `CardGroup*`).
 
 ---
 
 ## Conclusión
 
 Esta iteración cierra los riesgos críticos detectados para publicar el código con
-seguridad básica (secretos, `.env`, subidas y errores no controlados). La aplicación
-conserva deuda técnica propia de un primer proyecto (duplicación de vistas, dependencias
-antiguas); está documentada y priorizada para las siguientes fases.
+seguridad básica (secretos, `.env`, subidas y errores no controlados) y deja el cliente sin
+las copias por rol. La aplicación conserva deuda técnica propia de un primer proyecto
+(dependencias antiguas, controladores extensos); está documentada y priorizada para las
+siguientes fases.

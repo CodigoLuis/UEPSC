@@ -55,6 +55,20 @@ test.describe('Escritorio', () => {
     expect(desborde).toBeLessThanOrEqual(1);
   });
 
+  test('al recargar una ruta privada se conserva la pantalla', async ({ page }) => {
+    await iniciarSesion(page, CREDENCIALES.username, CREDENCIALES.password);
+    await expect(page).toHaveURL(/\/admin\/home$/);
+
+    await page.locator('.accordion-button').filter({ hasText: 'Proyecto ST' }).first().click();
+    await page.locator('a[href="/admin/st/groups"]').first().click();
+    await expect(page).toHaveURL(/\/admin\/st\/groups$/);
+
+    await page.reload();
+
+    await expect(page).toHaveURL(/\/admin\/st\/groups$/);
+    await expect(page.getByRole('heading', { name: /grupos socio tecnológico/i })).toBeVisible();
+  });
+
   test('el currículum de estilos del tema está aplicado en el encabezado', async ({ page }) => {
     await page.goto('/');
     const fuente = await page.evaluate(() => getComputedStyle(document.body).fontFamily);

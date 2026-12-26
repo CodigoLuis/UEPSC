@@ -40,6 +40,16 @@ export default (state, action) => {
         //         cargando: false
         //     }
 
+        case "NO_SESSION":
+
+            return {
+                ...state,
+                token: null,
+                user: null,
+                authenticated: false,
+                type: null,
+            }
+
         case "CERRAR_SESION":
         case "LOGIN_ERROR":
         case "REGISTRO_ERROR":

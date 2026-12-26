@@ -8,22 +8,22 @@ const ProtectedRoute = ({ user, children }) => {
   const { authenticated, type, authenticatedUser } = authContext;
 
   useEffect(() => {
-    authenticatedUser();
-  }, []);
-
-  // console.log("---------------------------authenticated___________________")
-  // console.log(authenticated)
-  // console.log("*********************type********************")
-  // console.log(type)
-  // console.log("++++++++++++++++++++user´+++++++++++++++++++++++")
-  // console.log(user)
-  // console.log("WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW")
+    // Solo se valida la sesión guardada al arrancar la aplicación (estado null).
+    if (authenticated === null) {
+      authenticatedUser();
+    }
+  }, [authenticated]);
 
   if (!!sessionStorage.getItem('token')) {
     sessionStorage.removeItem('token');
   }
 
-  if (!!authenticated && authenticated === true) { 
+  // Mientras se valida la sesión no se redirige: al recargar (F5) se conserva la ruta.
+  if (authenticated === null) {
+    return <div className="text-center p-5">Cargando…</div>;
+  }
+
+  if (authenticated === true) {
 
     if (user === "docente_st" && type === "docente_st") {
 
@@ -43,8 +43,8 @@ const ProtectedRoute = ({ user, children }) => {
     if (user === "admin" && type === "admin") {
 
       return children ? children : <Outlet />;
-      
-    } else { 
+
+    } else {
 
       if (type === "docente_st") {
 

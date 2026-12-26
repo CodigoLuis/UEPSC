@@ -44,94 +44,29 @@ const CreateUserOperator = pagina(() => import('./pages/operator/CreateUserOpera
 // Fin del operador
 
 
-// Inicio ProfesorST 
+// Pantallas compartidas entre roles: cada una recibe el rol para sus rutas y variantes.
+const LayoutRol = pagina(() => import('./pages/comunes/LayoutRol'), 'LayoutRol');
+const Inicio = pagina(() => import('./pages/comunes/Inicio'), 'Inicio');
 
-const TeacherST = pagina(() => import('./pages/userTeacherST/TeacherST'), 'TeacherST');
-const HomeST2 = pagina(() => import('./pages/userTeacherST/HomeST2'), 'HomeST2');
+// Proyecto Socio-Tecnológico (ST)
+const GruposST = pagina(() => import('./pages/comunes/GruposST'), 'GruposST');
+const CrearGrupoST = pagina(() => import('./pages/comunes/CrearGrupoST'), 'CrearGrupoST');
+const RegistrarProyectoST = pagina(() => import('./pages/comunes/RegistrarProyectoST'), 'RegistrarProyectoST');
+const AvanzarST = pagina(() => import('./pages/comunes/AvanzarST'), 'AvanzarST');
+const DefenderST = pagina(() => import('./pages/comunes/DefenderST'), 'DefenderST');
+const ProyectosST = pagina(() => import('./pages/comunes/ProyectosST'), 'ProyectosST');
+const EstadoProyectosST = pagina(() => import('./pages/comunes/EstadoProyectosST'), 'EstadoProyectosST');
+const RegistrarProyectoCompletoST = pagina(() => import('./pages/comunes/RegistrarProyectoCompletoST'), 'RegistrarProyectoCompletoST');
+const ReportesST = pagina(() => import('./pages/comunes/ReportesST'), 'ReportesST');
 
-const GroupsST3 = pagina(() => import('./pages/userTeacherST/GroupsST3'), 'GroupsST3');
-const CreateGroupST3 = pagina(() => import('./pages/userTeacherST/CreateGroupST3'), 'CreateGroupST3');
-const RegisterProjectST3 = pagina(() => import('./pages/userTeacherST/RegisterProjectST3'), 'RegisterProjectST3');
-const AdvanceST3 = pagina(() => import('./pages/userTeacherST/AdvanceST3'), 'AdvanceST3');
-
-const ProjectST3 = pagina(() => import('./pages/userTeacherST/ProjectST3'), 'ProjectST3');
-const ProjectSC03 = pagina(() => import('./pages/userTeacherST/ProjectSC03'), 'ProjectSC03');
-
-
-// Fin ProfesorST 
-
-
-// Inicio AdminST 
-
-const AdminST = pagina(() => import('./pages/userAdminST/AdminST'), 'AdminST');
-const HomeST = pagina(() => import('./pages/userAdminST/HomeST'), 'HomeST');
-
-const GroupsST2 = pagina(() => import('./pages/userAdminST/GroupsST2'), 'GroupsST2');
-const CreateGroupST2 = pagina(() => import('./pages/userAdminST/CreateGroupST2'), 'CreateGroupST2');
-const RegisterProjectST2 = pagina(() => import('./pages/userAdminST/RegisterProjectST2'), 'RegisterProjectST2');
-const AdvanceST2 = pagina(() => import('./pages/userAdminST/AdvanceST2'), 'AdvanceST2');
-const DefendingST2 = pagina(() => import('./pages/userAdminST/DefendingST2'), 'DefendingST2');
-
-const ProjectST2 = pagina(() => import('./pages/userAdminST/ProjectST2'), 'ProjectST2');
-const ProjectSC02 = pagina(() => import('./pages/userAdminST/ProjectSC02'), 'ProjectSC02');
-
-const RegisterEntireProjectST2 = pagina(() => import('./pages/userAdminST/RegisterEntireProjectST2'), 'RegisterEntireProjectST2');
-const StatusProjectST2 = pagina(() => import('./pages/userAdminST/StatusProjectST2'), 'StatusProjectST2');
-// reportes
-const ReportsST2 = pagina(() => import('./pages/userAdminST/ReportsST2'), 'ReportsST2');
-
-// Fin AdminST 
-
-
-// Inicio AdminSC
-
-const AdminSC = pagina(() => import('./pages/userAdminSC/AdminSC'), 'AdminSC');
-const HomeSC = pagina(() => import('./pages/userAdminSC/HomeSC'), 'HomeSC');
-
-const GroupsSC2 = pagina(() => import('./pages/userAdminSC/GroupsSC2'), 'GroupsSC2');
-const CreateGroupSC2 = pagina(() => import('./pages/userAdminSC/CreateGroupSC2'), 'CreateGroupSC2');
-
-const ProjectSC2 = pagina(() => import('./pages/userAdminSC/ProjectSC2'), 'ProjectSC2');
-const ProjectST02 = pagina(() => import('./pages/userAdminSC/ProjectST02'), 'ProjectST02'); 
-
-const RegisterProjectSC2 = pagina(() => import('./pages/userAdminSC/RegisterProjectSC2'), 'RegisterProjectSC2');
-const FinalizeSC2 = pagina(() => import('./pages/userAdminSC/FinalizeSC2'), 'FinalizeSC2');
-const RecognitionSC2 = pagina(() => import('./pages/userAdminSC/RecognitionSC2'), 'RecognitionSC2');
-// reportes
-const ReportsSC2 = pagina(() => import('./pages/userAdminSC/ReportsSC2'), 'ReportsSC2');
-
-
-// Fin AdminSC
-
-
-// Inicio Admin 
-
-const Admin = pagina(() => import('./pages/userAdmin/Admin'), 'Admin');
-const Home = pagina(() => import('./pages/userAdmin/Home'), 'Home');
-
-// Proyecto ST 
-const GroupsST = pagina(() => import('./pages/userAdmin/st/GroupsST'), 'GroupsST');
-const CreateGroupST = pagina(() => import('./pages/userAdmin/st/CreateGroupST'), 'CreateGroupST');
-const RegisterProjectST = pagina(() => import('./pages/userAdmin/st/RegisterProjectST'), 'RegisterProjectST');
-const AdvanceST = pagina(() => import('./pages/userAdmin/st/AdvanceST'), 'AdvanceST');
-const DefendingST = pagina(() => import('./pages/userAdmin/st/DefendingST'), 'DefendingST');
-const ProjectST = pagina(() => import('./pages/userAdmin/st/ProjectST'), 'ProjectST');
-const RegisterEntireProjectST = pagina(() => import('./pages/userAdmin/st/RegisterEntireProjectST'), 'RegisterEntireProjectST');
-const StatusProjectST = pagina(() => import('./pages/userAdmin/st/StatusProjectST'), 'StatusProjectST');
-
-// Proyecto SC
-const GroupsSC = pagina(() => import('./pages/userAdmin/sc/GroupsSC'), 'GroupsSC');
-const CreateGroupSC = pagina(() => import('./pages/userAdmin/sc/CreateGroupSC'), 'CreateGroupSC');
-const ProjectSC = pagina(() => import('./pages/userAdmin/sc/ProjectSC'), 'ProjectSC');
-const RegisterProjectSC = pagina(() => import('./pages/userAdmin/sc/RegisterProjectSC'), 'RegisterProjectSC');
-const FinalizeSC = pagina(() => import('./pages/userAdmin/sc/FinalizeSC'), 'FinalizeSC');
-const RecognitionSC = pagina(() => import('./pages/userAdmin/sc/RecognitionSC'), 'RecognitionSC');
-
-// Reports
-const ReportsST = pagina(() => import('./pages/userAdmin/reports/ReportsST'), 'ReportsST');
-const ReportsSC = pagina(() => import('./pages/userAdmin/reports/ReportsSC'), 'ReportsSC');
-
-// Fin Admin
+// Proyecto Socio-Comunitario (SC)
+const GruposSC = pagina(() => import('./pages/comunes/GruposSC'), 'GruposSC');
+const CrearGrupoSC = pagina(() => import('./pages/comunes/CrearGrupoSC'), 'CrearGrupoSC');
+const ProyectosSC = pagina(() => import('./pages/comunes/ProyectosSC'), 'ProyectosSC');
+const RegistrarProyectoSC = pagina(() => import('./pages/comunes/RegistrarProyectoSC'), 'RegistrarProyectoSC');
+const FinalizarSC = pagina(() => import('./pages/comunes/FinalizarSC'), 'FinalizarSC');
+const ReconocimientoSC = pagina(() => import('./pages/comunes/ReconocimientoSC'), 'ReconocimientoSC');
+const ReportesSC = pagina(() => import('./pages/comunes/ReportesSC'), 'ReportesSC');
 
 const App = () => {
 
@@ -169,93 +104,92 @@ const App = () => {
                               <Route path="/uepsc/operador/admin" element={<ProtectedRouteOperator user="operator" > <CreateUserOperator /> </ProtectedRouteOperator>} />
                             </Route>
 
-                            {/* usuario docente ST */}  
-                            <Route path="/teacher_st" element={<ProtectedRoute user="docente_st" > <TeacherST /> </ProtectedRoute>} >
-                              <Route path="home" element={<ProtectedRoute user="docente_st" > <HomeST2 /> </ProtectedRoute>} />
+                            {/* usuario docente ST */}
+                            <Route path="/teacher_st" element={<ProtectedRoute user="docente_st" > <LayoutRol rol="docente_st" /> </ProtectedRoute>} >
+                              <Route path="home" element={<ProtectedRoute user="docente_st" > <Inicio fondo="/fondo2.png" /> </ProtectedRoute>} />
 
-                              <Route path="proyecto_st" element={<ProtectedRoute user="docente_st" > <ProjectST3 /> </ProtectedRoute>} />
-                              <Route path="proyecto_sc" element={<ProtectedRoute user="docente_st" > <ProjectSC03 /> </ProtectedRoute>} />
+                              <Route path="proyecto_st" element={<ProtectedRoute user="docente_st" > <ProyectosST rol="docente_st" /> </ProtectedRoute>} />
+                              <Route path="proyecto_sc" element={<ProtectedRoute user="docente_st" > <ProyectosSC /> </ProtectedRoute>} />
 
-                              <Route path="groups" element={<ProtectedRoute user="docente_st" > <GroupsST3 /> </ProtectedRoute>} />
+                              <Route path="groups" element={<ProtectedRoute user="docente_st" > <GruposST rol="docente_st" /> </ProtectedRoute>} />
                               <Route path="create_group" element={<ProtectedRoute user="docente_st" >
                                 <DataApiUptosState>
-                                  <CreateGroupST3 />
+                                  <CrearGrupoST rol="docente_st" />
                                 </DataApiUptosState>
                               </ProtectedRoute>} />
-                              <Route path="register_project" element={<ProtectedRoute user="docente_st" > <RegisterProjectST3 /> </ProtectedRoute>} />
-                              <Route path="advance" element={<ProtectedRoute user="docente_st" > <AdvanceST3 /> </ProtectedRoute>} />
+                              <Route path="register_project" element={<ProtectedRoute user="docente_st" > <RegistrarProyectoST rol="docente_st" /> </ProtectedRoute>} />
+                              <Route path="advance" element={<ProtectedRoute user="docente_st" > <AvanzarST rol="docente_st" /> </ProtectedRoute>} />
 
                             </Route>
 
-                            {/* usuario admin ST */} 
-                            <Route path="/admin_st" element={<ProtectedRoute user="admin_st" > <AdminST /> </ProtectedRoute>} >
-                              <Route path="home" element={<ProtectedRoute user="admin_st" > <HomeST /> </ProtectedRoute>} />
+                            {/* usuario admin ST */}
+                            <Route path="/admin_st" element={<ProtectedRoute user="admin_st" > <LayoutRol rol="admin_st" /> </ProtectedRoute>} >
+                              <Route path="home" element={<ProtectedRoute user="admin_st" > <Inicio /> </ProtectedRoute>} />
 
-                              <Route path="proyecto_st" element={<ProtectedRoute user="admin_st" > <ProjectST2 /> </ProtectedRoute>} />
-                              <Route path="proyecto_sc" element={<ProtectedRoute user="admin_st" > <ProjectSC02 /> </ProtectedRoute>} />
+                              <Route path="proyecto_st" element={<ProtectedRoute user="admin_st" > <ProyectosST rol="admin_st" /> </ProtectedRoute>} />
+                              <Route path="proyecto_sc" element={<ProtectedRoute user="admin_st" > <ProyectosSC /> </ProtectedRoute>} />
 
-                              <Route path="groups" element={<ProtectedRoute user="admin_st" > <GroupsST2 /> </ProtectedRoute>} />
+                              <Route path="groups" element={<ProtectedRoute user="admin_st" > <GruposST rol="admin_st" /> </ProtectedRoute>} />
                               <Route path="create_group" element={<ProtectedRoute user="admin_st" >
                                 <DataApiUptosState>
-                                  <CreateGroupST2 />
+                                  <CrearGrupoST rol="admin_st" />
                                 </DataApiUptosState>
                               </ProtectedRoute>} />
-                              <Route path="register_project" element={<ProtectedRoute user="admin_st" > <RegisterProjectST2 /> </ProtectedRoute>} />
-                              <Route path="advance" element={<ProtectedRoute user="admin_st" > <AdvanceST2 /> </ProtectedRoute>} />
-                              <Route path="defending" element={<ProtectedRoute user="admin_st" > <DefendingST2 /> </ProtectedRoute>} />
-                              <Route path="register_entire_project" element={<ProtectedRoute user="admin_st" > <RegisterEntireProjectST2 /> </ProtectedRoute>} />
-                              <Route path="status_project" element={<ProtectedRoute user="admin_st" > <StatusProjectST2 /> </ProtectedRoute>} />
-                              
-                              <Route path="reports_st" element={<ProtectedRoute user="admin_st" > <ReportsST2 /> </ProtectedRoute>} />
+                              <Route path="register_project" element={<ProtectedRoute user="admin_st" > <RegistrarProyectoST rol="admin_st" /> </ProtectedRoute>} />
+                              <Route path="advance" element={<ProtectedRoute user="admin_st" > <AvanzarST rol="admin_st" /> </ProtectedRoute>} />
+                              <Route path="defending" element={<ProtectedRoute user="admin_st" > <DefenderST rol="admin_st" /> </ProtectedRoute>} />
+                              <Route path="register_entire_project" element={<ProtectedRoute user="admin_st" > <RegistrarProyectoCompletoST rol="admin_st" /> </ProtectedRoute>} />
+                              <Route path="status_project" element={<ProtectedRoute user="admin_st" > <EstadoProyectosST rol="admin_st" /> </ProtectedRoute>} />
+                              <Route path="reports_st" element={<ProtectedRoute user="admin_st" > <ReportesST /> </ProtectedRoute>} />
 
-                            </Route> 
+                            </Route>
 
-                            {/* usuario admin SC */} 
-                            <Route path="/admin_sc" element={<ProtectedRoute user="admin_sc" > <AdminSC /> </ProtectedRoute>} >
-                              <Route path="home" element={<ProtectedRoute user="admin_sc" > <HomeSC /> </ProtectedRoute>} />
+                            {/* usuario admin SC */}
+                            <Route path="/admin_sc" element={<ProtectedRoute user="admin_sc" > <LayoutRol rol="admin_sc" /> </ProtectedRoute>} >
+                              <Route path="home" element={<ProtectedRoute user="admin_sc" > <Inicio /> </ProtectedRoute>} />
 
-                              <Route path="proyecto_sc" element={<ProtectedRoute user="admin_sc" > <ProjectSC2 /> </ProtectedRoute>} />
-                              <Route path="proyecto_st" element={<ProtectedRoute user="admin_sc" > <ProjectST02 /> </ProtectedRoute>} />
-                              
-                              <Route path="register_project" element={<ProtectedRoute user="admin_sc" > <RegisterProjectSC2 /> </ProtectedRoute>} />
-                              <Route path="groups" element={<ProtectedRoute user="admin_sc" > <GroupsSC2 /> </ProtectedRoute>} />
-                              <Route path="create_group" element={<ProtectedRoute user="admin_sc" > <CreateGroupSC2 /> </ProtectedRoute>} />
-                              <Route path="ultimar" element={<ProtectedRoute user="admin_sc" > <FinalizeSC2 /> </ProtectedRoute>} />
-                              <Route path="recognition" element={<ProtectedRoute user="admin_sc" > <RecognitionSC2 /> </ProtectedRoute>} />
-                              
-                              <Route path="reports_sc" element={<ProtectedRoute user="admin_sc" > <ReportsSC2 /> </ProtectedRoute>} />
+                              <Route path="proyecto_sc" element={<ProtectedRoute user="admin_sc" > <ProyectosSC /> </ProtectedRoute>} />
+                              <Route path="proyecto_st" element={<ProtectedRoute user="admin_sc" > <ProyectosST rol="admin_sc" /> </ProtectedRoute>} />
+
+                              <Route path="register_project" element={<ProtectedRoute user="admin_sc" > <RegistrarProyectoSC rol="admin_sc" /> </ProtectedRoute>} />
+                              <Route path="groups" element={<ProtectedRoute user="admin_sc" > <GruposSC rol="admin_sc" /> </ProtectedRoute>} />
+                              <Route path="create_group" element={<ProtectedRoute user="admin_sc" > <CrearGrupoSC rol="admin_sc" /> </ProtectedRoute>} />
+                              <Route path="ultimar" element={<ProtectedRoute user="admin_sc" > <FinalizarSC rol="admin_sc" /> </ProtectedRoute>} />
+                              <Route path="recognition" element={<ProtectedRoute user="admin_sc" > <ReconocimientoSC rol="admin_sc" /> </ProtectedRoute>} />
+
+                              <Route path="reports_sc" element={<ProtectedRoute user="admin_sc" > <ReportesSC /> </ProtectedRoute>} />
                             </Route>
 
                             {/* usuario admin */}
-                            <Route path="/admin" element={<ProtectedRoute user="admin" > <Admin /> </ProtectedRoute>} >
+                            <Route path="/admin" element={<ProtectedRoute user="admin" > <LayoutRol rol="admin" /> </ProtectedRoute>} >
 
-                              <Route index path="home" element={<ProtectedRoute user="admin" > <Home /> </ProtectedRoute>} />
+                              <Route index path="home" element={<ProtectedRoute user="admin" > <Inicio /> </ProtectedRoute>} />
 
                               {/* Proyecto ST */}
-                              <Route path="st/proyecto" element={<ProtectedRoute user="admin" > <ProjectST /> </ProtectedRoute>} />
-                              <Route path="st/groups" element={<ProtectedRoute user="admin" > <GroupsST /> </ProtectedRoute>} />
+                              <Route path="st/proyecto" element={<ProtectedRoute user="admin" > <ProyectosST rol="admin" /> </ProtectedRoute>} />
+                              <Route path="st/groups" element={<ProtectedRoute user="admin" > <GruposST rol="admin" /> </ProtectedRoute>} />
                               <Route path="st/create_group" element={<ProtectedRoute user="admin" >
                                 <DataApiUptosState>
-                                  <CreateGroupST />
+                                  <CrearGrupoST rol="admin" />
                                 </DataApiUptosState>
                               </ProtectedRoute>} />
-                              <Route path="st/register_project" element={<ProtectedRoute user="admin" > <RegisterProjectST /> </ProtectedRoute>} />
-                              <Route path="st/advance" element={<ProtectedRoute user="admin" > <AdvanceST /> </ProtectedRoute>} />
-                              <Route path="st/defending" element={<ProtectedRoute user="admin" > <DefendingST /> </ProtectedRoute>} />
-                              <Route path="st/register_entire_project" element={<ProtectedRoute user="admin" > <RegisterEntireProjectST /> </ProtectedRoute>} />
-                              <Route path="st/status_project" element={<ProtectedRoute user="admin" > <StatusProjectST /> </ProtectedRoute>} />
+                              <Route path="st/register_project" element={<ProtectedRoute user="admin" > <RegistrarProyectoST rol="admin" /> </ProtectedRoute>} />
+                              <Route path="st/advance" element={<ProtectedRoute user="admin" > <AvanzarST rol="admin" /> </ProtectedRoute>} />
+                              <Route path="st/defending" element={<ProtectedRoute user="admin" > <DefenderST rol="admin" /> </ProtectedRoute>} />
+                              <Route path="st/register_entire_project" element={<ProtectedRoute user="admin" > <RegistrarProyectoCompletoST rol="admin" /> </ProtectedRoute>} />
+                              <Route path="st/status_project" element={<ProtectedRoute user="admin" > <EstadoProyectosST rol="admin" /> </ProtectedRoute>} />
 
                               {/* Proyecto SC */}
-                              <Route path="sc/proyecto" element={<ProtectedRoute user="admin" > <ProjectSC /> </ProtectedRoute>} />
-                              <Route path="sc/register_project" element={<ProtectedRoute user="admin" > <RegisterProjectSC /> </ProtectedRoute>} />
-                              <Route path="sc/groups" element={<ProtectedRoute user="admin" > <GroupsSC /> </ProtectedRoute>} />
-                              <Route path="sc/create_group" element={<ProtectedRoute user="admin" > <CreateGroupSC /> </ProtectedRoute>} />
-                              <Route path="sc/ultimar" element={<ProtectedRoute user="admin" > <FinalizeSC /> </ProtectedRoute>} />
-                              <Route path="sc/recognition" element={<ProtectedRoute user="admin" > <RecognitionSC /> </ProtectedRoute>} />
+                              <Route path="sc/proyecto" element={<ProtectedRoute user="admin" > <ProyectosSC /> </ProtectedRoute>} />
+                              <Route path="sc/register_project" element={<ProtectedRoute user="admin" > <RegistrarProyectoSC rol="admin" /> </ProtectedRoute>} />
+                              <Route path="sc/groups" element={<ProtectedRoute user="admin" > <GruposSC rol="admin" /> </ProtectedRoute>} />
+                              <Route path="sc/create_group" element={<ProtectedRoute user="admin" > <CrearGrupoSC rol="admin" /> </ProtectedRoute>} />
+                              <Route path="sc/ultimar" element={<ProtectedRoute user="admin" > <FinalizarSC rol="admin" /> </ProtectedRoute>} />
+                              <Route path="sc/recognition" element={<ProtectedRoute user="admin" > <ReconocimientoSC rol="admin" /> </ProtectedRoute>} />
 
                               {/* Reportes */}
-                              <Route path="reports/reports_sc" element={<ProtectedRoute user="admin" > <ReportsSC /> </ProtectedRoute>} />
-                              <Route path="reports/reports_st" element={<ProtectedRoute user="admin" > <ReportsST /> </ProtectedRoute>} />
+                              <Route path="reports/reports_sc" element={<ProtectedRoute user="admin" > <ReportesSC /> </ProtectedRoute>} />
+                              <Route path="reports/reports_st" element={<ProtectedRoute user="admin" > <ReportesST /> </ProtectedRoute>} />
 
                             </Route>
 
