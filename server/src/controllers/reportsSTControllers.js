@@ -3911,7 +3911,16 @@ exports.downloader2ST = async (req, res) => {
     /*id periodo*/
     const { data } = req.query;
 
-    const theData = JSON.parse(data);
+    let theData;
+    try {
+        theData = JSON.parse(data);
+    } catch (error) {
+        return res.status(400).json({ "message": "Los datos para generar el PDF no son válidos" });
+    }
+
+    if (!theData || !Array.isArray(theData.avances) || !Array.isArray(theData.docente) || !Array.isArray(theData.estudiantes)) {
+        return res.status(400).json({ "message": "Los datos para generar el PDF están incompletos" });
+    }
 
     const doc = new PDF({
         size: 'A4',

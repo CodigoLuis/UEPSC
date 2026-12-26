@@ -14,7 +14,6 @@ const ProjectDefendingState = props => {
 
     const initialState = {
         dataProjectToDefend: null,
-        dataProjectToDefend: null,
         dataFinishedProjects: null,
         dataCompleteProjectDataSTAdmin: null,
         dataCompleteProjectDataST: null,

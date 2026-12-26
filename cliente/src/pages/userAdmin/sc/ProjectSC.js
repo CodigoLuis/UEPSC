@@ -15,7 +15,7 @@ import { ModalProjectSC } from "../../../components/molecules/ModalProjectSC";
 import Button from "react-bootstrap/esm/Button";
 
 
-const ProjectSC = ({ }) => {
+const ProjectSC = () => {
 
 	const ProjectSCContext = useContext(projectSCContext);
 	const {

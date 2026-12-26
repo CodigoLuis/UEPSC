@@ -90,7 +90,7 @@ const ComponentFile2 = ({ estado, cambiarEstado, typesExtensions, id, type }) =>
                             style={{width: "100%", padding: "0px 60px", background: "#FFF"}}
                             src="/archivo2.png"
                             alt="archivo"
-                        /> : <iframe src={file0.url} className="labelFilePush" frameborder="0" ></iframe> }
+                        /> : <iframe src={file0.url} className="labelFilePush" frameBorder="0" title="Vista previa del archivo"></iframe> }
                 </>
 
                 ))

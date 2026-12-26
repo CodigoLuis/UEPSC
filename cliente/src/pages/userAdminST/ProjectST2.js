@@ -14,7 +14,7 @@ import { ComponentInput } from '../../components/atoms/ComponentInput';
 import { ModalProjectSTAdmin } from "../../components/molecules/ModalProjectSTAdmin";
 import Button from "react-bootstrap/esm/Button";
  
-const ProjectST2 = ({ }) => {
+const ProjectST2 = () => {
 
 	const ProjectDefendingContext = useContext(projectDefendingContext);
 	const {

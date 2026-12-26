@@ -4,7 +4,7 @@ import Col from 'react-bootstrap/Col';
 
 import '../../styles/card.css';
 
-const CardTeacher = ({ }) => {
+const CardTeacher = () => {
 
     return ( 
 

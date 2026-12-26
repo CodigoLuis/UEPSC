@@ -91,7 +91,7 @@ const ModalProjectST = ({ showProject, data }) => {
 
                                         {data.datosArchivosProyecto.map(e => e.descripcion === "DOCUMENTACION DEL PROYECTO" ? (
                                             <div>
-                                                <a target="_blank" href={`${process.env.REACT_APP_BACK_URL}${e.ubicacion}/${e.nombre_modificado}.${e.extencion}`} download>{e.descripcion}</a>
+                                                <a target="_blank" rel="noreferrer" href={`${process.env.REACT_APP_BACK_URL}${e.ubicacion}/${e.nombre_modificado}.${e.extencion}`} download>{e.descripcion}</a>
                                             </div>
                                         ) : null)}
 
@@ -106,13 +106,13 @@ const ModalProjectST = ({ showProject, data }) => {
 
                                                 {data.datosArchivosProyecto.map(e => e.descripcion === "ACTA DE APERTURA" ? (
                                                     <div>
-                                                        <a target="_blank" href={`${process.env.REACT_APP_BACK_URL}${e.ubicacion}/${e.nombre_modificado}.${e.extencion}`} download>{e.descripcion}</a>
+                                                        <a target="_blank" rel="noreferrer" href={`${process.env.REACT_APP_BACK_URL}${e.ubicacion}/${e.nombre_modificado}.${e.extencion}`} download>{e.descripcion}</a>
                                                     </div>
                                                 ) : null)}
 
                                                 {data.datosArchivosProyecto.map(e => e.descripcion === "VEREDICTO" ? (
                                                     <div>
-                                                        <a target="_blank" href={`${process.env.REACT_APP_BACK_URL}${e.ubicacion}/${e.nombre_modificado}.${e.extencion}`} download>{e.descripcion}</a>
+                                                        <a target="_blank" rel="noreferrer" href={`${process.env.REACT_APP_BACK_URL}${e.ubicacion}/${e.nombre_modificado}.${e.extencion}`} download>{e.descripcion}</a>
                                                     </div>
                                                 ) : null)}
 
@@ -121,7 +121,7 @@ const ModalProjectST = ({ showProject, data }) => {
 
                                                 {data.datosArchivosProyecto.map(e => e.descripcion === "OBSERVACIONES" ? (
                                                     <div>
-                                                        <a target="_blank" href={`${process.env.REACT_APP_BACK_URL}${e.ubicacion}/${e.nombre_modificado}.${e.extencion}`} download>{e.descripcion}</a>
+                                                        <a target="_blank" rel="noreferrer" href={`${process.env.REACT_APP_BACK_URL}${e.ubicacion}/${e.nombre_modificado}.${e.extencion}`} download>{e.descripcion}</a>
                                                     </div>
                                                 ) : null)}
 

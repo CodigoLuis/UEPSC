@@ -119,6 +119,34 @@ npm.cmd start         # http://localhost:3699
 
 ---
 
+## Pruebas
+
+**Servidor**
+
+```powershell
+cd server
+npm.cmd test        # node --test: 6 pruebas (seguridad y limitador de intentos)
+```
+
+**Cliente** (Jest + Testing Library incluidos en el proyecto)
+
+```powershell
+cd cliente
+$env:CI='true'; npm.cmd test -- --watchAll=false --runInBand --forceExit
+```
+
+Resultado actual: **3 suites, 11 pruebas en verde** (`ComponentInput`,
+`ComponentTextarea` y `ProtectedRoute`). Verificación estática con ESLint:
+**0 errores y 0 advertencias**.
+
+> La configuración de ESLint desactiva reglas heredadas que no aplican a este código:
+> `react/style-prop-object` (los componentes propios usan la prop `style` como clase),
+> `eqeqeq`, `react-hooks/exhaustive-deps`, `no-unused-vars` e
+> `import/no-anonymous-default-export`. Se corrigieron aparte los avisos reales
+> (claves duplicadas, `rel="noreferrer"` en enlaces externos, `htmlFor`, título de iframe).
+
+---
+
 ## Datos de prueba
 
 Todos los datos personales del repositorio son ficticios y las rutas de la universidad

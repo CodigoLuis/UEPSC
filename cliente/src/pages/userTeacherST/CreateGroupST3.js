@@ -118,8 +118,6 @@ const CreateGroupST3 = () => {
                 title: 'Cargando planes',
                 confirmButtonColor: '#0138D0',
                 cancelButtonColor: '#A5060A',
-                confirmButtonColor: '#0138D0',
-                cancelButtonColor: '#A5060A',
                 allowOutsideClick: false,
                 showDenyButton: true,
                 denyButtonText: `Regresar`,

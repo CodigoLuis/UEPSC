@@ -1,7 +1,7 @@
 // import Col from 'react-bootstrap/Col';
 import '../../styles/card.css';
 
-const CardNotProyecto = ({ }) => {
+const CardNotProyecto = () => {
 
     return (
         <div className="card_p1 shadow p-3 red">

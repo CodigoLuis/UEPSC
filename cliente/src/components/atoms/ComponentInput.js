@@ -36,7 +36,7 @@ const ComponentInput = ({ estado, disabled, cambiarEstado, type, bootStrap, styl
     return (
         <div className='flex-row'>
 
-            {!!textLabel ? <div> <label for={name}><h6>{textLabel}</h6></label> </div> : null}
+            {!!textLabel ? <div> <label htmlFor={name}><h6>{textLabel}</h6></label> </div> : null}
 
             {
                 !estado && !cambiarEstado ?

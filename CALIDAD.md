@@ -137,11 +137,25 @@ API simulada, recorriendo todos los roles y módulos: **65 comprobaciones, 65 co
    en el `catch` en lugar de dejar la petición colgada.
 4. La convalidación SC insertaba el grupo sin `id_registrado_por` y con un período
    inexistente. Se resolvió/creó el período y se guardó el usuario registrador.
-5. El descargador de formato 2 no valida el parámetro `data` y deja la petición colgada
-   si no es JSON. **Pendiente** de corrección.
+5. El descargador de formato 2 no validaba el parámetro `data` y dejaba la petición
+   colgada si no era JSON. **Corregido** (27/12/2026): responde 400 si no es JSON o si
+   faltan los arreglos esperados.
 
 > La base de datos local se reinició al terminar (solo esquema y operador inicial) y se
 > eliminaron los archivos subidos durante las pruebas.
+
+### 8. Cierre de pendientes (27/12/2026)
+
+| Acción | Resultado |
+|---|---|
+| Descargador `formato2_st` con `data=prueba`, `{}` y vacío | 400 inmediato con mensaje claro |
+| ESLint del cliente | **0 errores, 0 advertencias** (se corrigieron claves duplicadas, `rel="noreferrer"` en 16 enlaces, `htmlFor` en etiquetas y título de iframe; reglas heredadas desactivadas y justificadas en el README) |
+| `npm run build` del cliente | **Compiled successfully**, sin advertencias |
+| Pruebas de interfaz (Jest + Testing Library) | **3 suites, 11/11 pruebas en verde** |
+| Prueba general del servidor | **65/65** comprobaciones |
+
+**Pendiente** de autorización para instalar paquetes nuevos: migración de Create React App a
+Vite (`vite`, `@vitejs/plugin-react`, `vitest`, `jsdom`) y pruebas E2E con Playwright.
 
 ---
 

@@ -1,7 +1,7 @@
 import '../../styles/input.css';
 import Col from 'react-bootstrap/Col';
 
-const ComponentFile = ({ }) => {
+const ComponentFile = () => {
 
     // const loadinfile = (e) => {
 

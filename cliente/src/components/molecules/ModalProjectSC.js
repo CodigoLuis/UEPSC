@@ -97,11 +97,11 @@ const ModalProjectSC = ({ showProject, data }) => {
 
                                         {data.datosProyectoGrupo.estatus === "APROBADO" ? data.datosArchivosProyecto.map(e => e.descripcion === "INFORME DEL PROYECTO" ? (
                                             <div>
-                                                <a target="_blank" href={`${process.env.REACT_APP_BACK_URL}${e.ubicacion}/${e.nombre_modificado}.${e.extencion}`} download>{e.descripcion}</a>
+                                                <a target="_blank" rel="noreferrer" href={`${process.env.REACT_APP_BACK_URL}${e.ubicacion}/${e.nombre_modificado}.${e.extencion}`} download>{e.descripcion}</a>
                                             </div>
                                         ) : null) : data.datosArchivosProyecto.map(e => e.descripcion === "SOLICITUD CONVALIDACION" ? (
                                             <div>
-                                                <a target="_blank" href={`${process.env.REACT_APP_BACK_URL}${e.ubicacion}/${e.nombre_modificado}.${e.extencion}`} download>{e.descripcion}</a>
+                                                <a target="_blank" rel="noreferrer" href={`${process.env.REACT_APP_BACK_URL}${e.ubicacion}/${e.nombre_modificado}.${e.extencion}`} download>{e.descripcion}</a>
                                             </div>
                                         ) : null)}
 
@@ -116,21 +116,21 @@ const ModalProjectSC = ({ showProject, data }) => {
 
                                                 {data.datosProyectoGrupo.estatus === "APROBADO" ? data.datosArchivosProyecto.map(e => e.descripcion === "REGISTRO DEL PROYECTO" ? (
                                                     <div>
-                                                        <a target="_blank" href={`${process.env.REACT_APP_BACK_URL}${e.ubicacion}/${e.nombre_modificado}.${e.extencion}`} download>{e.descripcion}</a>
+                                                        <a target="_blank" rel="noreferrer" href={`${process.env.REACT_APP_BACK_URL}${e.ubicacion}/${e.nombre_modificado}.${e.extencion}`} download>{e.descripcion}</a>
                                                     </div>
                                                 ) : null) : data.datosArchivosProyecto.map(e => e.descripcion === "REQUISITOS CONVALIDACION" ? (
                                                     <div>
-                                                        <a target="_blank" href={`${process.env.REACT_APP_BACK_URL}${e.ubicacion}/${e.nombre_modificado}.${e.extencion}`} download>{e.descripcion}</a>
+                                                        <a target="_blank" rel="noreferrer" href={`${process.env.REACT_APP_BACK_URL}${e.ubicacion}/${e.nombre_modificado}.${e.extencion}`} download>{e.descripcion}</a>
                                                     </div>
                                                 ) : null)}
 
                                                 {data.datosProyectoGrupo.estatus === "APROBADO" ? data.datosArchivosProyecto.map(e => e.descripcion === "REGISTRO DEL GRUPO" ? (
                                                     <div>
-                                                        <a target="_blank" href={`${process.env.REACT_APP_BACK_URL}${e.ubicacion}/${e.nombre_modificado}.${e.extencion}`} download>{e.descripcion}</a>
+                                                        <a target="_blank" rel="noreferrer" href={`${process.env.REACT_APP_BACK_URL}${e.ubicacion}/${e.nombre_modificado}.${e.extencion}`} download>{e.descripcion}</a>
                                                     </div>
                                                 ) : null) : data.datosArchivosProyecto.map(e => e.descripcion === " ACTIVIDADES CONVALIDAR" ? (
                                                     <div>
-                                                        <a target="_blank" href={`${process.env.REACT_APP_BACK_URL}${e.ubicacion}/${e.nombre_modificado}.${e.extencion}`} download>{e.descripcion}</a>
+                                                        <a target="_blank" rel="noreferrer" href={`${process.env.REACT_APP_BACK_URL}${e.ubicacion}/${e.nombre_modificado}.${e.extencion}`} download>{e.descripcion}</a>
                                                     </div>
                                                 ) : null)}
 
@@ -140,7 +140,7 @@ const ModalProjectSC = ({ showProject, data }) => {
                                             {data.datosProyectoGrupo.estatus === "APROBADO" ? data.datosArchivosProyecto.map(e => e.descripcion === "REGISTRO DE ACTIVIDADES" ? (
                                                 <Col className="m-0 p-0">
                                                     <div>
-                                                        <a target="_blank" href={`${process.env.REACT_APP_BACK_URL}${e.ubicacion}/${e.nombre_modificado}.${e.extencion}`} download>{e.descripcion}</a>
+                                                        <a target="_blank" rel="noreferrer" href={`${process.env.REACT_APP_BACK_URL}${e.ubicacion}/${e.nombre_modificado}.${e.extencion}`} download>{e.descripcion}</a>
                                                     </div>
                                                 </Col>
                                             ) : null) : null}

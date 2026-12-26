@@ -1,6 +1,6 @@
 import Card from 'react-bootstrap/Card';
 
-const Card1 = ({}) => {
+const Card1 = () => {
 
   return (
     

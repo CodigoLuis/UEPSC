@@ -8,7 +8,7 @@ import Col from 'react-bootstrap/Col';
 import '../../styles/navbar.css';
 import '../../styles/menu.css';
 
-const SpecialNavigationBar = ({ }) => {
+const SpecialNavigationBar = () => {
 
     const OperatorAuthenticationContext = useContext(operatorAuthenticationContext);
     const { authenticated, signOut } = OperatorAuthenticationContext;
