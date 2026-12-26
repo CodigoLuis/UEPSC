@@ -1,0 +1,31 @@
+# Dependencias
+node_modules/
+
+# Variables de entorno: nunca subir credenciales
+.env
+.env.*
+!.env.example
+
+# Compilados y cobertura
+build/
+dist/
+coverage/
+
+# Archivos subidos por usuarios al servidor
+server/public/projects/
+
+# Documentos pesados y formatos de la universidad (se conservan en local)
+Manual de usuario-Sistema UEPSC.docx
+Manual de usuario-Sistema UEPSC.pdf
+Proyecto-CEPSC-LuisMilaDeLaRoca.docx
+Proyecto-CEPSC-LuisMilaDeLaRoca.pdf
+Diapositiva.pptx
+CARTA-DE-PROYECTO-uptos.pdf
+comision PNFI/
+
+# Temporales y sistema operativo
+~$*
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db

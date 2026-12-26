@@ -1,0 +1,8 @@
+# dependencies
+node_modules/
+
+# entorno
+.env
+
+# archivos subidos
+public/projects/

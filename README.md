@@ -1,0 +1,185 @@
+# UEPSC — Sistema de Gestión de Proyectos Socio-Tecnológicos
+
+Sistema web para la gestión de proyectos de la Universidad Politécnica Territorial del
+Oeste de Sucre «Clodosbaldo Russián» (UPTOS-CR). Permite administrar grupos de proyecto,
+estudiantes y docentes, proyectos de trayecto y socio-tecnológicos, avances, defensas,
+reconocimientos, reportes en Excel y PDF, y la autenticación de usuarios y operadores.
+
+> **Proyecto académico** desarrollado como primer proyecto de la carrera (2022).
+> Hoy se conserva como pieza de portafolio y se está modernizando por fases (ver
+> [`CALIDAD.md`](./CALIDAD.md)).
+
+---
+
+## Arquitectura
+
+```text
+UEPSC/
+├── cliente/      Aplicación web (React 18 + Bootstrap)
+├── server/       API REST (Node.js + Express + PostgreSQL)
+├── apiPrueba/    Simulador local de la API del directorio de la universidad
+├── DB/           Esquema y datos iniciales (CEPSC.sql)
+└── *.json        Catálogos: menciones, secciones, territorios, tipos de proyecto...
+```
+
+| Componente | Rol | Tecnologías |
+|---|---|---|
+| `cliente` | Interfaz para administradores, docentes y operadores | React 18, React Router 6, Bootstrap 5, Context API, Axios, SweetAlert2 |
+| `server` | API REST, reglas de negocio, generación de reportes | Node.js, Express 4, PostgreSQL (`pg`), JWT, bcryptjs, express-validator, Multer, excel4node, PDFKit |
+| `apiPrueba` | Simula el directorio de personas de la universidad para desarrollar sin red externa | Express 4 |
+| `DB` | Base de datos `cepsc` | PostgreSQL |
+
+Flujo típico: el navegador llama a `server` (`http://localhost:9633/api`); `server`
+consulta PostgreSQL y, para validar cédulas, consulta `apiPrueba` (puerto 8520) o el
+servidor real de la universidad según `OPTION_API`.
+
+---
+
+## Requisitos
+
+- **Node.js 20 o superior** (probado con Node 24).
+- **PostgreSQL 14 o superior**.
+- npm (en Windows con PowerShell, usa `npm.cmd` si la política de ejecución bloquea `npm`).
+
+---
+
+## Puesta en marcha
+
+### 1. Base de datos
+
+```powershell
+# Crear la base de datos (ejemplo con psql)
+createdb -U postgres cepsc
+
+# Cargar el esquema
+psql -U postgres -d cepsc -f DB/CEPSC.sql
+```
+
+### 2. API simulada de la universidad (paso 1)
+
+```powershell
+cd apiPrueba
+npm.cmd install
+node src/server.js   # http://localhost:8520
+```
+
+Si prefieres usar el servidor real, ajusta `OPTION_API=1` en `server/.env`.
+
+### 3. Servidor (paso 2)
+
+```powershell
+cd server
+Copy-Item .env.example .env
+npm.cmd install
+npm.cmd start         # http://localhost:9633
+```
+
+Edita `server/.env` con los datos de tu PostgreSQL y un `JWT_SECRET` propio.
+Para generar uno:
+
+```powershell
+node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"
+```
+
+Comprueba que responde: `GET http://localhost:9633/api/salud`.
+
+### 4. Cliente (paso 3)
+
+```powershell
+cd cliente
+Copy-Item .env.example .env
+npm.cmd install
+npm.cmd start         # http://localhost:3699
+```
+
+### Variables de entorno
+
+`server/.env`
+
+| Variable | Uso |
+|---|---|
+| `SERVER_PORT` | Puerto de la API (9633) |
+| `CLIENT_PORT_URL` | Origen permitido por CORS (http://localhost:3699) |
+| `PG_HOST`, `PG_PORT`, `PG_DATABASE`, `PG_USER`, `PG_PASSWORD` | Conexión a PostgreSQL |
+| `JWT_SECRET` | Firma de los tokens. Obligatoria, mínimo 32 caracteres |
+| `OPTION_API` | `0` usa `apiPrueba`; `1` usa el servidor de la universidad |
+| `API_UPTOS_SERVER_URL`, `API_UPTOS_POINT_PERSON` | URL del directorio externo |
+| `OPERADOR_USUARIO`, `OPERADOR_CLAVE_INICIAL` | Operador que se crea al iniciar si la tabla está vacía |
+
+`cliente/.env`
+
+| Variable | Uso |
+|---|---|
+| `REACT_APP_BACK_URL` | Base de archivos y recursos (http://localhost:9633) |
+| `REACT_APP_BACK_API_URL` | Base de la API (http://localhost:9633/api) |
+| `PORT` | Puerto de desarrollo de React (3699) |
+
+> Los archivos `.env` no se suben al repositorio. Solo se versionan los `.env.example`.
+
+---
+
+## API principal
+
+| Método y ruta | Descripción |
+|---|---|
+| `GET /api/salud` | Estado del servicio y de la base de datos |
+| `POST /api/auth/session` | Inicio de sesión de usuario (JWT) |
+| `GET /api/session/user` | Datos del usuario autenticado |
+| `POST /api/operator/session` | Inicio de sesión de operador |
+| `POST /api/operator/create_user` | Crear usuario |
+| `POST /api/operator/edit_user` | Editar usuario |
+| `GET /api/operator/show_user` | Listar usuarios |
+| `/api/session/...` | Grupos, proyectos ST y SC, avances, defensas, archivos |
+| `/api/session/reports/...` | Reportes en Excel y PDF |
+
+Las rutas protegen el acceso con el encabezado `uptos-auth-token` (JWT). Las consultas
+usan parámetros (`$1`, `$2`, …), no concatenación de SQL.
+
+---
+
+## Seguridad
+
+- Contraseñas cifradas con bcrypt y tokens firmados con un secreto en variable de entorno.
+- Límite de intentos en los inicios de sesión (20 peticiones cada 15 minutos por IP).
+- Subida de archivos: lista blanca de extensiones, máximo 10 MB, nombres y carpetas saneados.
+- Encabezados de seguridad básicos y límite de tamaño del cuerpo JSON (1 MB).
+- Errores internos sin trazas expuestas al cliente.
+- `.env`, `node_modules`, archivos subidos y documentos pesados excluidos de Git.
+
+## Limitaciones conocidas y siguientes pasos
+
+1. **Duplicación de páginas en el cliente:** hay versiones repetidas por rol
+   (`userAdmin`, `userAdminSC`, `userAdminST`, `userTeacherST`). Conviene unificarlas en
+   componentes por rol.
+2. **React Scripts 5 (Create React App)** está en modo mantenimiento. Migrar a Vite con
+   las mismas rutas y variables `VITE_*`.
+3. **Token en `localStorage`:** reduce la exposición a XSS migrando a cookie `httpOnly`
+   o manteniendo el token en memoria con refresh.
+4. **Esquema de base de datos:** tiene 32 llaves foráneas declaradas; conviene revisar
+   índices y planes de consulta de las consultas más pesadas.
+5. **Pruebas:** hay pruebas unitarias para las utilidades de seguridad; faltan pruebas de
+   integración de la API y pruebas de interfaz.
+6. **Archivos públicos:** las subidas se sirven de forma estática. Si el sistema se
+   despliega, conviene servirlas mediante una ruta autenticada.
+7. **Dependencias antiguas:** actualizar axios, jsonwebtoken (v9), multer (v2), pdfkit y
+   pg en una rama aparte y verificar cada cambio.
+
+---
+
+## Estándares aplicados
+
+| Aspecto | Definición |
+|---|---|
+| Norma de calidad | ISO/IEC 25010 (SQuaRE): idoneidad funcional, seguridad, fiabilidad, mantenibilidad, usabilidad, compatibilidad |
+| Normas complementarias | ISO/IEC 25019 (calidad de datos), ISO/IEC 27001 (seguridad de la información), ISO/IEC 12207 (ciclo de vida) |
+| Patrón de arquitectura | Cliente-servidor en tres capas: presentación (React) → lógica de negocio (API Express) → datos (PostgreSQL) |
+| Metodología | Desarrollo incremental por fases con puertas de calidad al inicio y al cierre |
+| Patrones de diseño | MVC en el servidor, Context API + reducer en el cliente, middleware en cadena, Repository a través de `configDB` |
+| Herramientas | Node.js, Express, PostgreSQL, Multer, PDFKit, excel4node, `node:test`, Git |
+
+---
+
+## Licencia
+
+ISC (ver `package.json` del servidor). El nombre y los datos de la universidad se usan con
+fines académicos.

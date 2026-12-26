@@ -1,0 +1,143 @@
+https://www.uptos.edu.ve/sice/api/public/data/estudiantesDocenteProyecto.json
+
+pin: 09980728,
+trayecto: 2,
+periodo: 190,
+plan: 03140712,
+seccion: 1
+
+
+[
+    {
+        "founds": 0,
+        "start": 0,
+        "step": 0,
+        "data": [
+            {
+                "cedestudiante": "24313389",
+                "nomestudiante": "MARIANA CAROLINA",
+                "apeestudiante": "CALDERON GARCIA"
+            },
+            {
+                "cedestudiante": "27164990",
+                "nomestudiante": "DAVID JOSE",
+                "apeestudiante": "CAMINO DIAZ"
+            },
+            {
+                "cedestudiante": "18905800",
+                "nomestudiante": "GUSTAVO ADOLFO",
+                "apeestudiante": "CAYAMO PICCIOTTI"
+            },
+            {
+                "cedestudiante": "25656147",
+                "nomestudiante": "JOSE ALEJANDRO",
+                "apeestudiante": "DOS RAMOS HERNANDEZ"
+            },
+            {
+                "cedestudiante": "20994903",
+                "nomestudiante": "GABRIEL DE JESUS ",
+                "apeestudiante": "FARFAN RIOS"
+            },
+            {
+                "cedestudiante": "27768621",
+                "nomestudiante": "ANYELIT DE LOS ANGELES",
+                "apeestudiante": "FIGUERA SUAREZ"
+            },
+            {
+                "cedestudiante": "27873647",
+                "nomestudiante": "CESAR ENRIQUE",
+                "apeestudiante": "GONZALEZ CARREÑO"
+            },
+            {
+                "cedestudiante": "27080311",
+                "nomestudiante": "TONY JACINTO",
+                "apeestudiante": "GONZALEZ GARCIA"
+            },
+            {
+                "cedestudiante": "28499836",
+                "nomestudiante": "PEDRO JOSE",
+                "apeestudiante": "GUTIERREZ MEDINA"
+            },
+            {
+                "cedestudiante": "24513246",
+                "nomestudiante": "JUAN JOSE",
+                "apeestudiante": "HERNANDEZ ANTON "
+            },
+            {
+                "cedestudiante": "25897436",
+                "nomestudiante": "VICTOR DANIEL",
+                "apeestudiante": "IABICHELLA VELIZ "
+            },
+            {
+                "cedestudiante": "25414186",
+                "nomestudiante": "ANTHONY RAFAEL",
+                "apeestudiante": "INDRIAGO PABON"
+            },
+            {
+                "cedestudiante": "24402890",
+                "nomestudiante": "WILYERSON ALEXANDER",
+                "apeestudiante": "MALAVE ASTUDILLO"
+            },
+            {
+                "cedestudiante": "27320201",
+                "nomestudiante": "CAMILA FABIANA ",
+                "apeestudiante": "MARQUEZ JIMENEZ"
+            },
+            {
+                "cedestudiante": "28017503",
+                "nomestudiante": "LUIS ELIAS",
+                "apeestudiante": "MENDEZ RAMIREZ"
+            },
+            {
+                "cedestudiante": "25897846",
+                "nomestudiante": "LUIS FERNANDO",
+                "apeestudiante": "MILA DE LA ROCA GONZALEZ"
+            },
+            {
+                "cedestudiante": "27897032",
+                "nomestudiante": "ANGELEE PAOLA ",
+                "apeestudiante": "PATIÑO PEREDA"
+            },
+            {
+                "cedestudiante": "23433965",
+                "nomestudiante": "SAMUEL ALEJANDRO",
+                "apeestudiante": "PEREZ FLORES"
+            },
+            {
+                "cedestudiante": "26293722",
+                "nomestudiante": "XIOMARA DAMARYS",
+                "apeestudiante": "PINTO COVA"
+            },
+            {
+                "cedestudiante": "27458097",
+                "nomestudiante": "VICENTE RAFAEL",
+                "apeestudiante": "PINTO PATIÑO"
+            },
+            {
+                "cedestudiante": "26293417",
+                "nomestudiante": "ENDYS LEONEL",
+                "apeestudiante": "RODRIGUEZ RODRIGUEZ"
+            },
+            {
+                "cedestudiante": "23505719",
+                "nomestudiante": "ANGELI BETANIA",
+                "apeestudiante": "RUIZ ACOSTA"
+            },
+            {
+                "cedestudiante": "26704647",
+                "nomestudiante": "RAUL RAFAEL",
+                "apeestudiante": "RUIZ GOITIA"
+            },
+            {
+                "cedestudiante": "28134769",
+                "nomestudiante": "ADOLFREDO RAFAEL",
+                "apeestudiante": "SALAMANCA BRUZUAL"
+            },
+            {
+                "cedestudiante": "19538334",
+                "nomestudiante": "YEISON ELISEO",
+                "apeestudiante": "SERRANO MONTILLA"
+            }
+        ]
+    }
+]

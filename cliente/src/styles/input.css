@@ -1,0 +1,91 @@
+
+.input {
+    height: 40px;
+    /* cursor: pointer; */
+    width: 100%;
+}
+
+.inputBuscador1 {
+    height: 40px;
+    max-width: 300px;
+    width: 300px;
+    min-width: 100px;
+}
+
+
+.input5 {
+    height: 40px;
+    width: 300px !important;
+}
+
+
+.inputDate1 {
+    height: 40px;
+    min-width: 130px;
+    max-width: 300px;
+}
+
+.input2 {
+    background: none;
+    color: #686868;
+    margin-top: 1.25rem;
+    height: 50px;
+    border-radius: 2px;
+
+    font-family: 'Rubik';
+    font-style: normal;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 24px;
+    border-color: #686868; 
+}
+
+.labelFile {
+    height: 100px;
+    position: relative;
+    text-align: center;
+    border-radius: 0px;
+    
+    background: none;
+    height: 150px;
+    padding-top: 30px;
+    border-color: #686868;
+    display: flex;
+    justify-items: center;
+    justify-content: center;
+    
+    font-family: 'Rubik';
+    font-style: normal;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 24px;
+    color: #686868;
+}
+
+.labelFile__imgDownload {
+    height: 45px;
+    width: 44.84px;
+    border-radius: 0px;    
+}
+
+.labelFile__textFile1 {
+
+}
+
+.labelFilePush {
+    position: absolute;
+    top: 0;
+    left: 0;
+    padding: 10px;
+    width: 100%;
+    height: 100%;
+
+}
+
+.labelFileDelete {
+    position: absolute;
+    top: 0;
+    width: 3rem;
+    left: 0;
+    z-index: 800;
+}

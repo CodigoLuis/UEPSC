@@ -1,0 +1,62 @@
+.card_Virtical {
+
+}
+
+.card_Virtical__text {
+
+}
+
+.card_Virtical__img {
+    width: 400px;
+    height: 300px;
+}
+
+.galeria_grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    column-gap: 20px;
+    row-gap: 30px;
+}  
+
+.backgroundHomeDiv {
+
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.backgroundHomeDiv2 {
+
+    position: absolute;
+    width: 109%;
+    height: 115%;
+    left: -40px;
+    top: -40px;
+    z-index: 1;
+}
+
+.backgroundHome {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+.textFondHome {
+    position: absolute;
+    z-index: 10;
+}
+
+.textFondHomeH1 {
+    font-size: 4rem;
+}
+
+@media screen and (max-width: 1200px) {
+
+    .galeria_grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        column-gap: 20px;
+        row-gap: 30px;
+    } 
+    
+ } 

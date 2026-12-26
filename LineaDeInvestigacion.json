@@ -1,0 +1,24 @@
+{
+    "lineaDeInvestigacion": [
+        {
+            "id": "1",
+            "title": "Diseño de Software y programas de computación"
+        },
+        {
+            "id": "2",
+            "title": "Tecnología Educativa"
+        },
+        {
+            "id": "3",
+            "title": "Gestión y Transformacion Organizacional"
+        },
+        {
+            "id": "4",
+            "title": "Seguridad de sistemas, Auditoria de Sistemas y Evaluación de calidad de Software"
+        },
+        {
+            "id": "5",
+            "title": "Gestión Informática"
+        }
+    ]
+}

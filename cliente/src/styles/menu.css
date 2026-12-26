@@ -1,0 +1,205 @@
+ /* icono de menu vertical inicio */
+
+ .img_menuVertical {
+ 	width: 36px;
+ 	padding: 5px;
+ 	/* border: 1px solid #a9aab4; */
+ 	cursor: pointer;
+ 	border-radius: 3px;
+ }
+
+ /* icono de menu vertical fin */
+
+ .menu_li_active {
+ 	position: relative;
+ 	/* display: block;
+ 	padding: 0.5rem 1rem;
+ 	margin-bottom: 10px;
+ 	background-color: rgba(8, 216, 70, 0.278);
+ 	border-radius: 5px; */
+ 	/* height: 52px; */
+ 	/* color: #000000 !important; */ 
+ }
+
+ .menu_li_active::after {
+ 	content: "";
+ 	padding: 52px 6px 0px 0px;
+ 	border-radius: 5px;
+	 background: #A5060A !important;
+ 	/* background: rgba(130, 0, 0, .7) !important; */
+ 	position: absolute;
+ 	left: 7.8px;
+ 	top: 6.8px;
+ }
+
+ 
+ .menu_li_active2 {
+	position: relative;
+}
+
+.menu_li_active2::after { 
+	content: "";
+	padding: 52px 6px 0px 0px;
+	border-radius: 5px;
+	background: #A5060A !important;
+	/* background: rgba(130, 0, 0, .7) !important; */
+	position: absolute;
+	left: 12px;
+	top: 8px;
+}
+
+.menu_li_active3 {
+	position: relative;
+}
+
+.menu_li_active3::after { 
+	content: "";
+	padding: 38px 6px 0px 0px;
+	border-radius: 5px;
+	/* background: rgba(130, 0, 0, .7) !important; */
+	background: #A5060A !important;
+	position: absolute;
+	left: 11px;
+	top: 4px;
+}
+
+ /* icono del sub menu */
+ .icon_subMenu {
+ 	position: absolute;
+ 	right: 3px;
+ 	top: 12px;
+ 	animation: li_menu infinite;
+ 	animation-duration: 0.7s;
+ 	animation-direction: alternate;
+ }
+
+ .icon_subMenu:hover {
+ 	animation: li_m;
+ }
+
+ .icon_subMenu:active {
+ 	animation: li_m;
+ 	width: 24.5px;
+ }
+
+ @keyframes li_menu {
+ 	from {
+ 		right: 3%;
+ 		/* top: 5px; */
+ 	}
+
+ 	to {
+ 		right: 0%;
+ 		/* top: 20px; */
+ 	}
+ }
+
+ @media screen and (max-width: 1230px) {
+
+   .icon_subMenu {
+	   width: 20px;
+   }
+   
+}
+
+@media screen and (max-width: 1024px) {
+
+	.icon_subMenu {
+		width: 16px;
+	}
+	
+ }
+ 
+
+ .menu_li {
+ 	display: block;
+ 	position: relative;
+ 	margin-bottom: 10px;
+ 	padding: 0.5rem 1rem;
+ }
+
+ /* .menu_li:hover {
+ 	background-color: rgba(8, 216, 70, 0.278);
+ 	border-radius: 5px;
+ 	color: #000000 !important;
+ } */
+/* 
+ .menu_li:hover::after {
+ 	content: "";
+ 	padding: 52px 6px 0px 0px;
+ 	border-radius: 5px; */
+ 	/* background-color: brown; */
+ 	/* background: rgba(130, 0, 0, .7) !important;
+ 	position: absolute;
+ 	left: 0px;
+ 	top: 0px; */
+ 	/* z-index: 300; */
+ /* } */
+
+ /* texto responsivo del menu */
+ .text_menu {
+ 	font-size: 1.0rem;
+ 	color: #000;
+ 	text-decoration: none;
+	text-decoration-line: none;
+	cursor: pointer;
+
+ 	/* font-size: 0.93rem; */
+ }
+
+ @media screen and (max-width: 1142px) {
+ 	.text_menu {
+ 		font-size: 0.93rem;
+ 	}
+
+ }
+
+ @media screen and (max-width: 1001px) {
+ 	.text_menu {
+ 		font-size: 0.75rem;
+ 	}
+ }
+
+
+ /* icono del sub menu */
+ .menu_li .icon_subMenu {
+ 	display: none;
+ }
+
+ .sub_Menu {
+ 	top: 0px;
+ 	bottom: 0px;
+ 	right: -200px;
+ 	width: 200px;
+ 	color: #e2e2e2;
+ 	background: rgb(91, 18, 18) !important;
+ }
+
+ .tituloSubMenu {
+ 	width: 100%;
+ 	border-bottom: 1px solid;
+ }
+
+ .ul_subMenu {
+ 	list-style: none;
+	padding-left: 15px;
+ }
+
+ .li_subMenu {
+ 	margin-bottom: 25px;
+ }
+ 
+ .li_subMenu_link {
+	text-decoration: none;
+}
+
+ .li_subMenu_text {
+ 	text-decoration: none;
+ 	color: #e2e2e2;
+ }
+
+ .text_sub_menu {
+	color: #000;
+    text-decoration-line: none;
+	font-size: 0.85rem;
+ }

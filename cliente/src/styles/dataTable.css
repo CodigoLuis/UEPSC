@@ -1,0 +1,17 @@
+.icon_dataTable {
+
+}
+
+.icon_dataTable:active {
+    padding: 1px;
+    width: 23px;
+}
+
+@media screen and (max-width: 1280px) {
+ 
+ } 
+ 
+ @media screen and (max-width: 1024px) {
+ 
+     
+  }

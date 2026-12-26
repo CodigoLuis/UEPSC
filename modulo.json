@@ -1,0 +1,18 @@
+[
+    {
+        "founds": 1,
+        "start": 0,
+        "step": 0,
+        "data": [
+            {
+                "descripcion_materia": "PROYECTO SOCIO TECNOLOGICO II",
+                "nom_mencion": "INGENIERIA EN INFORMÁTICA",
+                "cod_unidad_principalpnf": "234",
+                "cod_plan": "03140609",
+                "cod_mencion": "14",
+                "codigo_unidad_prindipalpnf": "INPST2000",
+                "trayecto": "2"
+            }
+        ]
+    }
+]

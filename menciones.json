@@ -1,0 +1,400 @@
+[
+    {
+        "founds": 13,
+        "start": 0,
+        "step": 0,
+        "data": [
+            {
+                "codigo": "15",
+                "nombre": "INGENIERIA EN HIGIENE Y SEGURIDAD LABORAL",
+                "jefe": "12666890",
+                "planes": [
+                    {
+                        "codigo": "06151021",
+                        "cod_regimen": "1",
+                        "regimen": "SEMESTRAL",
+                        "descripcion": "REG"
+                    },
+                    {
+                        "codigo": "05151016",
+                        "cod_regimen": "1",
+                        "regimen": "SEMESTRAL",
+                        "descripcion": "PRO"
+                    },
+                    {
+                        "codigo": "04151015",
+                        "cod_regimen": "1",
+                        "regimen": "SEMESTRAL",
+                        "descripcion": "REG"
+                    },
+                    {
+                        "codigo": "03150614",
+                        "cod_regimen": "1",
+                        "regimen": "SEMESTRAL",
+                        "descripcion": "PRO"
+                    },
+                    {
+                        "codigo": "02151013",
+                        "cod_regimen": "1",
+                        "regimen": "SEMESTRAL",
+                        "descripcion": "REG"
+                    },
+                    {
+                        "codigo": "04150609",
+                        "cod_regimen": "1",
+                        "regimen": "SEMESTRAL",
+                        "descripcion": "REG"
+                    }
+                ]
+            },
+            {
+                "codigo": "16",
+                "nombre": "LICENCIATURA EN QUÍMICA",
+                "jefe": "14284324",
+                "planes": [
+                    {
+                        "codigo": "02160910",
+                        "cod_regimen": "2",
+                        "regimen": "TRIMESTRAL",
+                        "descripcion": "REG"
+                    }
+                ]
+            },
+            {
+                "codigo": "14",
+                "nombre": "INGENIERIA EN INFORMÁTICA",
+                "jefe": "13359887",
+                "planes": [
+                    {
+                        "codigo": "05141021",
+                        "cod_regimen": "2",
+                        "regimen": "TRIMESTRAL",
+                        "descripcion": "REG"
+                    },
+                    {
+                        "codigo": "04140513",
+                        "cod_regimen": "2",
+                        "regimen": "TRIMESTRAL",
+                        "descripcion": "PRO"
+                    },
+                    {
+                        "codigo": "03140712",
+                        "cod_regimen": "2",
+                        "regimen": "TRIMESTRAL",
+                        "descripcion": "REG"
+                    },
+                    {
+                        "codigo": "03141109",
+                        "cod_regimen": "2",
+                        "regimen": "TRIMESTRAL",
+                        "descripcion": "PRO"
+                    },
+                    {
+                        "codigo": "03140609",
+                        "cod_regimen": "2",
+                        "regimen": "TRIMESTRAL",
+                        "descripcion": "REG"
+                    }
+                ]
+            },
+            {
+                "codigo": "26",
+                "nombre": "INGENIERIA EN PROCESAMIENTO Y DISTRIBUCIÓN DE ALIMENTOS",
+                "jefe": "12267188",
+                "planes": [
+                    {
+                        "codigo": "03261021",
+                        "cod_regimen": "2",
+                        "regimen": "TRIMESTRAL",
+                        "descripcion": "REG"
+                    },
+                    {
+                        "codigo": "02260614",
+                        "cod_regimen": "2",
+                        "regimen": "TRIMESTRAL",
+                        "descripcion": "PRO"
+                    },
+                    {
+                        "codigo": "01260413",
+                        "cod_regimen": "2",
+                        "regimen": "TRIMESTRAL",
+                        "descripcion": "REG"
+                    }
+                ]
+            },
+            {
+                "codigo": "30",
+                "nombre": "LICENCIATURA EN PREVENCION Y SALUD EN EL TRABAJO",
+                "jefe": "12666890",
+                "planes": [
+                    {
+                        "codigo": "04301021",
+                        "cod_regimen": "1",
+                        "regimen": "SEMESTRAL",
+                        "descripcion": "REG"
+                    },
+                    {
+                        "codigo": "02300217",
+                        "cod_regimen": "1",
+                        "regimen": "SEMESTRAL",
+                        "descripcion": "REG"
+                    },
+                    {
+                        "codigo": "03300217",
+                        "cod_regimen": "1",
+                        "regimen": "SEMESTRAL",
+                        "descripcion": "REG"
+                    },
+                    {
+                        "codigo": "01300217",
+                        "cod_regimen": "1",
+                        "regimen": "SEMESTRAL",
+                        "descripcion": "REG"
+                    }
+                ]
+            },
+            {
+                "codigo": "13",
+                "nombre": "INGENIERIA EN PROCESOS QUÍMICOS",
+                "jefe": "14285106",
+                "planes": [
+                    {
+                        "codigo": "07131021",
+                        "cod_regimen": "2",
+                        "regimen": "TRIMESTRAL",
+                        "descripcion": "REG"
+                    },
+                    {
+                        "codigo": "06130415",
+                        "cod_regimen": "2",
+                        "regimen": "TRIMESTRAL",
+                        "descripcion": "PRO"
+                    },
+                    {
+                        "codigo": "05130315",
+                        "cod_regimen": "2",
+                        "regimen": "TRIMESTRAL",
+                        "descripcion": "REG"
+                    },
+                    {
+                        "codigo": "04130513",
+                        "cod_regimen": "2",
+                        "regimen": "TRIMESTRAL",
+                        "descripcion": "PRO"
+                    },
+                    {
+                        "codigo": "02130611",
+                        "cod_regimen": "2",
+                        "regimen": "TRIMESTRAL",
+                        "descripcion": "REG"
+                    },
+                    {
+                        "codigo": "02131109",
+                        "cod_regimen": "2",
+                        "regimen": "TRIMESTRAL",
+                        "descripcion": "PRO"
+                    },
+                    {
+                        "codigo": "02130609",
+                        "cod_regimen": "2",
+                        "regimen": "TRIMESTRAL",
+                        "descripcion": "REG"
+                    }
+                ]
+            },
+            {
+                "codigo": "10",
+                "nombre": "INGENIERIA EN ELECTRONICA",
+                "jefe": "12359645",
+                "planes": [
+                    {
+                        "codigo": "05101021",
+                        "cod_regimen": "2",
+                        "regimen": "TRIMESTRAL",
+                        "descripcion": "REG"
+                    },
+                    {
+                        "codigo": "04101012",
+                        "cod_regimen": "2",
+                        "regimen": "TRIMESTRAL",
+                        "descripcion": "REG"
+                    },
+                    {
+                        "codigo": "01100612",
+                        "cod_regimen": "2",
+                        "regimen": "TRIMESTRAL",
+                        "descripcion": "PRO"
+                    },
+                    {
+                        "codigo": "01100310",
+                        "cod_regimen": "2",
+                        "regimen": "TRIMESTRAL",
+                        "descripcion": "REG"
+                    },
+                    {
+                        "codigo": "01100609",
+                        "cod_regimen": "2",
+                        "regimen": "TRIMESTRAL",
+                        "descripcion": "REG"
+                    }
+                ]
+            },
+            {
+                "codigo": "11",
+                "nombre": "INGENIERIA EN ELECTRICIDAD",
+                "jefe": "12271676",
+                "planes": [
+                    {
+                        "codigo": "08111021",
+                        "cod_regimen": "1",
+                        "regimen": "SEMESTRAL",
+                        "descripcion": "REG"
+                    },
+                    {
+                        "codigo": "07110215",
+                        "cod_regimen": "2",
+                        "regimen": "TRIMESTRAL",
+                        "descripcion": "PRO"
+                    },
+                    {
+                        "codigo": "06110514",
+                        "cod_regimen": "2",
+                        "regimen": "TRIMESTRAL",
+                        "descripcion": "REG"
+                    },
+                    {
+                        "codigo": "05111012",
+                        "cod_regimen": "2",
+                        "regimen": "TRIMESTRAL",
+                        "descripcion": "PRO"
+                    },
+                    {
+                        "codigo": "01110612",
+                        "cod_regimen": "2",
+                        "regimen": "TRIMESTRAL",
+                        "descripcion": "REG"
+                    },
+                    {
+                        "codigo": "01110310",
+                        "cod_regimen": "2",
+                        "regimen": "TRIMESTRAL",
+                        "descripcion": "REG"
+                    },
+                    {
+                        "codigo": "01111109",
+                        "cod_regimen": "2",
+                        "regimen": "TRIMESTRAL",
+                        "descripcion": "PRO"
+                    },
+                    {
+                        "codigo": "01110609",
+                        "cod_regimen": "2",
+                        "regimen": "TRIMESTRAL",
+                        "descripcion": "REG"
+                    }
+                ]
+            },
+            {
+                "codigo": "12",
+                "nombre": "INGENIERIA EN INSTRUMENTACIÓN Y CONTROL",
+                "jefe": "05700149",
+                "planes": [
+                    {
+                        "codigo": "05121021",
+                        "cod_regimen": "2",
+                        "regimen": "TRIMESTRAL",
+                        "descripcion": "REG"
+                    },
+                    {
+                        "codigo": "05120315",
+                        "cod_regimen": "2",
+                        "regimen": "TRIMESTRAL",
+                        "descripcion": "PRO"
+                    },
+                    {
+                        "codigo": "03120315",
+                        "cod_regimen": "2",
+                        "regimen": "TRIMESTRAL",
+                        "descripcion": "REG"
+                    },
+                    {
+                        "codigo": "01120612",
+                        "cod_regimen": "2",
+                        "regimen": "TRIMESTRAL",
+                        "descripcion": "PRO"
+                    },
+                    {
+                        "codigo": "01120609",
+                        "cod_regimen": "2",
+                        "regimen": "TRIMESTRAL",
+                        "descripcion": "REG"
+                    }
+                ]
+            },
+            {
+                "codigo": "51",
+                "nombre": "LICENCIATURA EN NUTRICION Y DIETETICA",
+                "jefe": "12336025",
+                "planes": [
+                    {
+                        "codigo": "02511021",
+                        "cod_regimen": "2",
+                        "regimen": "TRIMESTRAL",
+                        "descripcion": "REG"
+                    },
+                    {
+                        "codigo": "01511120",
+                        "cod_regimen": "2",
+                        "regimen": "TRIMESTRAL",
+                        "descripcion": "REG"
+                    }
+                ]
+            },
+            {
+                "codigo": "52",
+                "nombre": "INGENIERIA INDUSTRIAL",
+                "jefe": "13220380",
+                "planes": [
+                    {
+                        "codigo": "07521121",
+                        "cod_regimen": "2",
+                        "regimen": "TRIMESTRAL",
+                        "descripcion": "REG"
+                    }
+                ]
+            },
+            {
+                "codigo": "29",
+                "nombre": "SEGURIDAD ALIMENTARIA Y CULTURA NUTRICIONAL",
+                "jefe": "12336025",
+                "planes": [
+                    {
+                        "codigo": "02291218",
+                        "cod_regimen": "1",
+                        "regimen": "SEMESTRAL",
+                        "descripcion": "REG"
+                    },
+                    {
+                        "codigo": "01290415",
+                        "cod_regimen": "1",
+                        "regimen": "SEMESTRAL",
+                        "descripcion": "REG"
+                    }
+                ]
+            },
+            {
+                "codigo": "53",
+                "nombre": "FARMACEUTICA",
+                "jefe": "14886827",
+                "planes": [
+                    {
+                        "codigo": "01531022",
+                        "cod_regimen": "1",
+                        "regimen": "SEMESTRAL",
+                        "descripcion": "REG"
+                    }
+                ]
+            }
+        ]
+    }
+]

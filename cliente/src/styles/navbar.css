@@ -1,0 +1,217 @@
+/* icono de tres lines inicio */
+
+.img_TresLineas {
+    width: 35px;
+    padding: 5px;
+    border: 1px solid #a9aab4;
+    cursor: pointer;
+    border-radius: 3px;
+}
+
+.img_TresLineas:active {
+    padding: 5.01px;
+    width: 34.9px;
+    border-radius: 4px;
+    border: 1.5px solid #535353;
+}
+
+.title_menu {
+    font-size: 1.75rem;
+}
+
+@media screen and (max-width: 900px) {
+
+    .title_menu {
+        font-size: 1.5rem;
+        margin-left: 5px;
+    }
+
+    .img_TresLineas {
+        width: 30px;
+        padding: 5px;
+        border: 1px solid #a9aab4;
+        cursor: pointer;
+        border-radius: 3px;
+    }
+
+    .img_TresLineas:active {
+        padding: 5.01px;
+        width: 29.9px;
+        border-radius: 4px;
+        border: 1.5px solid #535353;
+    }
+    
+
+}
+
+/* titulo y logo */
+.title_logo {
+    font-size: 1.75rem;
+}
+
+
+@media screen and (max-width: 730px) {
+
+    .title_logo {
+        font-size: 1.3rem;
+    }
+
+}
+
+/* icono de notificacion */
+
+.divImg_notificacion {
+    position: relative;
+    /* width: 40px; */
+    margin: 0px;
+    padding-bottom: 5px;
+}
+
+.img_notificacion {
+    width: 25px;
+    padding: 3px;
+    border: 1px solid #a9aab4;
+    cursor: pointer;
+    border-radius: 3px;
+}
+
+.img_notificacion:active {
+    padding: 2.01px;
+    width: 24.9px;
+    border-radius: 4px;
+    border: 1.5px solid #535353;
+}
+
+.divImg_notificacion .numero_notificacion {
+    position: absolute;
+    top: -8px;
+    right: -10px;
+    font-size: 0.6rem;
+    font-weight: 750;
+    background-color: rgba(20, 126, 255, 0.586);
+    padding: 0px 5px 1px 5px;
+    border: 1px solid #00ff26a3;
+    border-radius: 50%;
+}
+
+/* icono de usuario */
+
+.itemImg_User {
+    position: relative;
+    width: 40px;
+    margin: 0px;
+}
+
+.img_User {
+    width: 50px;
+    height: 30px;
+    top: -5px;
+    left: -5px;
+    /* padding: 0px;
+    cursor: pointer;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center;
+    border: 2px solid; */
+    /* position: absolute; */
+}
+
+.flecha_hacia_abajo {
+    width: 20px;
+    z-index: 300;
+    right: -13px;
+    bottom: -5px;
+    padding: 5px;
+    background-color: #000000;
+    border-radius: 50%;
+    /* border: 1px solid; */
+    position: absolute;
+}
+
+.flecha_hacia_abajo:active {
+    padding: 3.3px;
+    /* background-color: #7f8087; */
+    border: 1.2px solid;
+}
+
+/* nombre del usuario */
+.divName_user {}
+
+.name_user {
+    font-size: 0.8rem;
+}
+
+@media screen and (max-width: 770px) {
+
+    .name_user {
+        font-size: 1.2rem;
+    }
+
+}
+
+@media screen and (max-width: 580px) {
+
+    .divName_user {
+        display: none;
+    }
+
+}
+
+/* menu de las notificaciones */
+.menu_notifications {
+    position: absolute;
+    top: 0px;
+    right: 0px;
+    background-color: rgba(8, 216, 70, 0.278);
+    /* padding: 10px 10px 10px 10px; */
+    border: 7px solid rgb(13, 13, 13);
+}
+
+.menu_notifications .ul_notifications {
+    list-style: none;
+    margin: 0px;
+    padding: 0px;
+}
+
+
+.menu_notifications .li_notifications {
+    list-style: none;
+    margin: 0px;
+    padding: 5px 10px 5px 10px;
+    border-bottom: 1px solid #000000;
+    font-size: 1rem;
+}
+
+.menu_notifications .li_notifications:hover {
+    color: #ffffff;
+}
+
+/* menu del perfil y salida */
+
+.menu_exit {
+    position: absolute;
+    top: 5px;
+    right: -10px;
+    background-color: rgba(8, 216, 70, 0.278);
+    /* padding: 10px 10px 10px 10px; */
+}
+
+.menu_exit .ul_exit {
+    list-style: none;
+    margin: 0px;
+    padding: 0px;
+}
+
+
+.menu_exit .li_exit {
+    list-style: none;
+    margin: 0px;
+    padding: 5px 10px 5px 10px;
+    border-bottom: 1px solid #000000;
+    font-size: 1rem;
+}
+
+
+.menu_exit .li_exit:hover {
+    color: #ffffff;
+}
