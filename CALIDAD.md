@@ -180,6 +180,22 @@ API simulada, recorriendo todos los roles y módulos: **65 comprobaciones, 65 co
 | Verificación | `npm run build` OK (3,8 s), Vitest **11/11**, ESLint **0/0** |
 | Revisión visual real | Login, `/admin/home` y `/admin/st/groups`: sin desborde horizontal (0 px) |
 
+### 11. Pruebas E2E con Playwright (27/12/2026)
+
+Instalado `@playwright/test` usando el **Chrome ya instalado** en la PC (sin descargar
+navegadores). Configuración en `cliente/playwright.config.cjs`; pruebas en `cliente/e2e/`.
+
+| Prueba | Resultado |
+|---|---|
+| Login con credenciales inválidas muestra el aviso y se queda en la pantalla de inicio | Correcto |
+| Admin inicia sesión, entra a `/admin/home`, abre el menú y navega a Grupos ST sin desborde | Correcto |
+| Tema aplicado (fuente Segoe UI en el body) | Correcto |
+| Teléfono 390 × 844: login, menú móvil, Grupos ST, sin desborde horizontal | Correcto |
+| **Total** | **4/4 en verde (14,5 s)** |
+
+`webServer` de Playwright inicia automáticamente la API simulada, el servidor y el build de
+producción de Vite. Comando: `npm run test:e2e`.
+
 ---
 
 ## Pendientes priorizados

@@ -139,7 +139,12 @@ cd cliente
 npm.cmd test        # Vitest: 3 suites, 11 pruebas
 npm.cmd run lint    # ESLint: 0 errores y 0 advertencias
 npm.cmd run build   # Vite: compilación de producción en ~4 s
+npm.cmd run test:e2e  # Playwright: 4 pruebas E2E con Chrome instalado
 ```
+
+> `test:e2e` levanta automáticamente `apiPrueba`, el servidor y `vite preview` (si no están
+> corriendo) y crea un usuario de prueba vía API. Requiere la base `CEPSC` con el esquema
+> cargado y el operador inicial definido en `server/.env`.
 
 Resultado actual: **3 suites, 11 pruebas en verde** (`ComponentInput`,
 `ComponentTextarea` y `ProtectedRoute`). Verificación estática con ESLint:

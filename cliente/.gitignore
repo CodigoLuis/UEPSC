@@ -25,3 +25,7 @@ yarn-error.log*
 
 # build de Vite
 /dist
+
+# Playwright
+/test-results
+/playwright-report
