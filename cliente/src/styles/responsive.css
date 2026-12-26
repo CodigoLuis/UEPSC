@@ -1,0 +1,214 @@
+/*
+ * Adaptación a teléfono, tableta, laptop y televisor.
+ * Se importa después de los estilos base para ajustar las vistas existentes
+ * sin cambiar su lógica ni sus componentes.
+ */
+
+html {
+	-webkit-text-size-adjust: 100%;
+}
+
+img,
+svg,
+video {
+	max-width: 100%;
+}
+
+.table-responsive {
+	overflow-x: auto;
+	-webkit-overflow-scrolling: touch;
+}
+
+.table {
+	margin-bottom: 0;
+	vertical-align: middle;
+}
+
+.text_menu,
+.title_menu,
+h1, h2, h3, h4, h5 {
+	overflow-wrap: break-word;
+}
+
+/* =========================================================
+   Teléfono (hasta 767 px)
+   ========================================================= */
+@media (max-width: 767.98px) {
+
+	body {
+		font-size: 0.95rem;
+	}
+
+	/* Rellenos y márgenes grandes de Bootstrap que usan las pantallas */
+	.p-5 { padding: 0.9rem !important; }
+	.p-4 { padding: 0.75rem !important; }
+	.px-5 { padding-left: 0.9rem !important; padding-right: 0.9rem !important; }
+	.px-4 { padding-left: 0.75rem !important; padding-right: 0.75rem !important; }
+	.py-5 { padding-top: 0.9rem !important; padding-bottom: 0.9rem !important; }
+	.py-4 { padding-top: 0.75rem !important; padding-bottom: 0.75rem !important; }
+	.pt-4 { padding-top: 0.75rem !important; }
+	.pt-5 { padding-top: 1rem !important; }
+	.ps-5,
+	.ps-4,
+	.ps-3 { padding-left: 0.5rem !important; }
+	.ms-3 { margin-left: 0.35rem !important; }
+	.mt-5 { margin-top: 0.9rem !important; }
+	.mb-5 { margin-bottom: 1rem !important; }
+	.vh-100 { min-height: 100vh !important; height: auto !important; }
+
+	/* Filtros y campos que usan columnas fijas pasan a una sola columna */
+	.row > .col-1,
+	.row > .col-2,
+	.row > .col-3,
+	.row > .col-4,
+	.row > .col-5,
+	.row > .col-6,
+	.row > .col-7,
+	.row > .col-8,
+	.row > .col-9,
+	.row > .col-10,
+	.row > .col-11 {
+		flex: 0 0 100% !important;
+		max-width: 100% !important;
+	}
+
+	/* Tarjeta de inicio de sesión a ancho completo */
+	.mt-5[class*="col-"] {
+		flex: 0 0 100% !important;
+		max-width: 100% !important;
+		margin-top: 0.75rem !important;
+	}
+
+	h1 { font-size: 1.6rem; }
+	h2 { font-size: 1.35rem; }
+	h3 { font-size: 1.15rem; }
+	h4 { font-size: 1.05rem; }
+
+	/* Menú lateral dentro del modal: ancho controlado y desplazable */
+	.modal_fixed .row {
+		flex-wrap: nowrap;
+	}
+	.modal_fixed .row > [class*="col-"]:first-child {
+		flex: 0 0 min(78vw, 300px) !important;
+		max-width: min(78vw, 300px) !important;
+		width: min(78vw, 300px) !important;
+		height: 100vh;
+		overflow-y: auto;
+	}
+	.modal_fixed .row > [class*="col-"]:last-child {
+		flex: 1 1 auto;
+		max-width: none;
+	}
+
+	/* Barra superior */
+	.title_menu { font-size: 1.2rem !important; }
+	.img_TresLineas { width: 28px !important; }
+	.name_user { font-size: 0.85rem !important; }
+	#00a { max-height: 46px; object-fit: contain !important; }
+
+	/* Formularios */
+	.input,
+	.input5,
+	.inputBuscador1,
+	.input2,
+	.inputDate1,
+	.inputSelect,
+	.selectOne,
+	.selectTwo {
+		width: 100% !important;
+		max-width: 100% !important;
+		min-width: 0 !important;
+	}
+	.input2,
+	.selectOne,
+	.selectTwo {
+		margin-top: 0.35rem !important;
+	}
+	.inputBuscador1 { width: 100% !important; }
+	textarea.form-control { min-height: 90px; }
+	.btn { white-space: normal; }
+
+	/* Tablas: legibles y con desplazamiento horizontal interno */
+	.table { font-size: 0.82rem; }
+	.table th,
+	.table td { padding: 0.4rem; }
+	.table h5 { font-size: 0.85rem !important; }
+
+	/* Tarjetas y galerías */
+	.card_Virtical__img { width: 100%; height: auto; }
+	.galeria_grid { grid-template-columns: 1fr 1fr; column-gap: 10px; row-gap: 16px; }
+	.scroll_x { padding: 10px 0; }
+	.backgroundHomeDiv2 { width: 100%; height: 100%; left: 0; top: 0; }
+	.textFondHomeH1 { font-size: 2rem; }
+
+	/* Alertas de SweetAlert */
+	.swal2-popup { width: 92vw !important; font-size: 0.95rem !important; }
+}
+
+/* =========================================================
+   Tableta (768 px – 1199 px)
+   ========================================================= */
+@media (min-width: 768px) and (max-width: 1199.98px) {
+
+	.p-5 { padding: 1.5rem !important; }
+	.px-5 { padding-left: 1.5rem !important; padding-right: 1.5rem !important; }
+	.ps-5 { padding-left: 1.5rem !important; }
+	.mt-5 { margin-top: 1.5rem !important; }
+	.table { font-size: 0.9rem; }
+	.table th,
+	.table td { padding: 0.5rem; }
+	.galeria_grid { grid-template-columns: 1fr 1fr 1fr; column-gap: 14px; }
+	.backgroundHomeDiv2 { width: 100%; height: 100%; left: 0; top: 0; }
+
+	.modal_fixed .row { flex-wrap: nowrap; }
+	.modal_fixed .row > [class*="col-"]:first-child {
+		flex: 0 0 280px !important;
+		max-width: 280px !important;
+		width: 280px !important;
+		height: 100vh;
+		overflow-y: auto;
+	}
+	.modal_fixed .row > [class*="col-"]:last-child {
+		flex: 1 1 auto;
+		max-width: none;
+	}
+}
+
+/* =========================================================
+   Laptop y escritorio (1200 px – 1599 px)
+   ========================================================= */
+@media (min-width: 1200px) {
+	.mt-5 { margin-top: 2.5rem !important; }
+}
+
+/* =========================================================
+   Televisor (1600 px o más): texto y controles más grandes
+   ========================================================= */
+@media (min-width: 1600px) {
+	html { font-size: 18px; }
+	.container-fluid {
+		max-width: 1600px;
+		margin-left: auto;
+		margin-right: auto;
+	}
+	.table { font-size: 0.95rem; }
+	.btn { padding: 0.55rem 1.1rem; }
+	.card_p1 { max-width: 260px; min-width: 240px; }
+}
+
+@media (min-width: 2200px) {
+	html { font-size: 21px; }
+	.container-fluid { max-width: 1900px; }
+	.card_p1 { max-width: 300px; min-width: 280px; }
+}
+
+/* Respeta la preferencia de reducir movimiento */
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		transition-duration: 0.01ms !important;
+		scroll-behavior: auto !important;
+	}
+}

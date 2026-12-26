@@ -112,9 +112,46 @@ npm.cmd start         # http://localhost:3699
 |---|---|
 | `REACT_APP_BACK_URL` | Base de archivos y recursos (http://localhost:9633) |
 | `REACT_APP_BACK_API_URL` | Base de la API (http://localhost:9633/api) |
+| `REACT_APP_UPTOS_API_URL` | API simulada para periodos, planes, secciones y estudiantes (http://localhost:8520) |
 | `PORT` | Puerto de desarrollo de React (3699) |
 
 > Los archivos `.env` no se suben al repositorio. Solo se versionan los `.env.example`.
+
+---
+
+## Datos de prueba
+
+Todos los datos personales del repositorio son ficticios y las rutas de la universidad
+fueron retiradas del código y de la configuración:
+
+- La API simulada (`apiPrueba`) atiende el directorio con las cédulas **V-10000001** a
+  **V-10000005** (estudiantes) y **V-10000006**, **V-10000007** (docentes).
+- También simula los catálogos de periodos, planes, materias, secciones y estudiantes
+  que usa el cliente para crear grupos y proyectos.
+- `OPTION_API=0` apunta a la API simulada local. No hay direcciones externas reales.
+- Se eliminó el archivo `seccion.json`, que contenía una URL y datos de estudiantes
+  descargados de un servicio externo.
+
+El operador inicial se crea al arrancar si la tabla está vacía, con el usuario y la
+clave definidos en `server/.env` (`OPERADOR_USUARIO`, `OPERADOR_CLAVE_INICIAL`).
+
+---
+
+## Adaptación de pantalla
+
+Los estilos de adaptación están en `cliente/src/styles/responsive.css`, importado al
+final de los estilos base.
+
+| Rango | Objetivo | Comportamiento |
+|---|---|---|
+| Hasta 767 px | Teléfono | Menú modal, filtros y campos en una columna, tablas con desplazamiento horizontal, botones y textos reducidos |
+| 768 – 1199 px | Tableta | Menú modal hasta 900 px; después menú lateral. Rellenos intermedios y tablas más compactas |
+| 1200 – 1599 px | Laptop y escritorio | Distribución original de dos columnas |
+| 1600 px o más | Televisor (Full HD) | Texto raíz a 18 px, contenedor centrado hasta 1600 px, tarjetas y tablas mayores |
+| 2400 px o más | Televisor QHD / 4K | Texto raíz a 22 px, contenedor hasta 1900 px |
+
+Se eliminó la restricción `min-width: 900px` del `body` que obligaba a desplazamiento
+horizontal y que además impedía detectar el modo teléfono en `Admin.js`.
 
 ---
 

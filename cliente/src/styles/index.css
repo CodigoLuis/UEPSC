@@ -74,8 +74,9 @@
 body {
 	background-color: #f6f6f6 !important;
 	font-family: 'Roboto Condensed', sans-serif;
-	min-width: 900px;
-	max-width: 1400px;
+	width: 100%;
+	min-height: 100vh;
+	overflow-x: hidden;
 }
 
 .primary_b {

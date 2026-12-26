@@ -23,12 +23,6 @@ const OperadorLogin = () => {
 
 	const onSubmitData = async () => {
 
-		// const data = {
-		// 	"username": "operador14",
-		// 	"password": "admin14pnfi",
-		// 	"pin": 25897846
-		// };
-
 		 const data = await logIn({
 			"username": userOperator.campo,
 			"password": passwordOperator.campo,

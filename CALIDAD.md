@@ -87,25 +87,43 @@ Pruebas incluidas en `server/test/`:
 | Documentación | `README.md` reescrito; utilidades de seguridad con JSDoc |
 | Tamaño de archivos | Hay controladores de reportes de más de 100 KB; se recomienda dividirlos por tipo de reporte |
 
-### 5. Datos personales antes de publicar
+### 5. Datos de prueba y rutas externas (diciembre 2026)
 
-- `apiPrueba/src/server.js` contiene nombres y cédulas reales usados como muestra. Antes
-  de hacer público el repositorio se recomienda reemplazarlos por datos ficticios.
-- `DB/CEPSC.sql` no contiene personas reales; sí incluye catálogos geográficos y académicos.
+| Acción | Resultado |
+|---|---|
+| `apiPrueba/src/server.js` | Reescrito con 5 estudiantes y 2 docentes ficticios (V-10000001 a V-10000007). Sin URL de imágenes ni rutas reales |
+| `seccion.json` | Eliminado: contenía una URL y estudiantes reales descargados de un servicio externo |
+| `clienteUptosAxios.js` | Apunta a la API simulada local (`REACT_APP_UPTOS_API_URL`), sin dirección real de la universidad |
+| `server/.env` y `.env.example` | `API_UPTOS_SERVER_URL` apunta al simulador local; sin rutas reales |
+| Comentario de `OperadorLogin.js` y `CardTeacher.js` | Credenciales y nombres de ejemplo retirados |
+| Endpoints simulados nuevos | `buscarPeriodo`, `buscarMencion`, `buscarPlan`, `seccionesPlanificacion`, `seccionesDocenteProyecto`, `estudiantesDocenteProyecto` con datos ficticios |
+
+### 6. Diseño adaptativo (diciembre 2026)
+
+Se añadió `cliente/src/styles/responsive.css` y se eliminó `min-width: 900px` del `body`.
+
+| Prueba | Resultado |
+|---|---|
+| `npm run build` con los cambios | Compila (con las advertencias de ESLint preexistentes) |
+| Pantalla `/admin/st/groups` en 320, 360, 414, 768, 1024, 1366, 1920 y 2560 px | **0 px de desborde horizontal** en los 8 anchos |
+| Navegación por el menú en móvil (modal lateral) | Funciona; el menú se presenta como panel deslizable de 78vw (máx. 300 px) |
+| Revisión visual a 390 px | Encabezado apilado, filtros y campos a ancho completo, tarjetas y tablas legibles |
+| Pantalla de inicio sin sesión en los 8 anchos | 0 px de desborde |
+| Preferencia `prefers-reduced-motion` | Animaciones reducidas |
 
 ---
 
 ## Pendientes priorizados
 
-1. **Anonimizar `apiPrueba/src/server.js`** si el repositorio será público.
-2. **Actualizar dependencias** con vulnerabilidades conocidas: `jsonwebtoken` 8 → 9,
+1. **Actualizar dependencias** con vulnerabilidades conocidas: `jsonwebtoken` 8 → 9,
    `multer` 1 → 2, `axios` 1.2 → última, `pdfkit` y `pg` actuales.
-3. **Quitar duplicación del cliente** y migrar de CRA a Vite.
-4. **Resolver advertencias de ESLint del cliente** (propiedades `style` con texto y
+2. **Quitar duplicación del cliente** y migrar de CRA a Vite.
+3. **Resolver advertencias de ESLint del cliente** (propiedades `style` con texto y
    dependencias de hooks en `ProtectedRoute`).
-5. **Esquema de base de datos:** ya declara 32 llaves foráneas; falta revisar índices y
+4. **Esquema de base de datos:** ya declara 32 llaves foráneas; falta revisar índices y
    optimizar las consultas más pesadas.
-6. **Pruebas de integración** automatizadas de la API con una base de datos de prueba.
+5. **Pruebas de integración** automatizadas de la API con una base de datos de prueba.
+6. **Pruebas de interfaz automatizadas** (Playwright) para los flujos y anchos revisados.
 
 ---
 

@@ -13,9 +13,9 @@ const CardTeacher = ({ }) => {
             <div className="d-flex flex-row cartas_red px-2 py-2">
                 <img src={'/user11.jpg'} className='cartas_teacher__img' alt="user" />
                 <div className="d-flex flex-column align-items-center ps-2 pt-2">
-                    <h5 className="text_size__title m-0">Jose Thomas</h5>
-                    <h5 className="text_size__title m-0">Gonzalez Delgado</h5>
-                    <h5 className="text_size__title m-0 pt-2"><span>C.I:</span> 21.807.548</h5>
+                    <h5 className="text_size__title m-0">Docente Ejemplo</h5>
+                    <h5 className="text_size__title m-0">Datos de prueba</h5>
+                    <h5 className="text_size__title m-0 pt-2"><span>C.I:</span> 10.000.006</h5>
                 </div>
             </div>
 
