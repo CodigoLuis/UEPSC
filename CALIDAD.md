@@ -154,8 +154,22 @@ API simulada, recorriendo todos los roles y módulos: **65 comprobaciones, 65 co
 | Pruebas de interfaz (Jest + Testing Library) | **3 suites, 11/11 pruebas en verde** |
 | Prueba general del servidor | **65/65** comprobaciones |
 
-**Pendiente** de autorización para instalar paquetes nuevos: migración de Create React App a
-Vite (`vite`, `@vitejs/plugin-react`, `vitest`, `jsdom`) y pruebas E2E con Playwright.
+**Pendiente** de autorización para instalar paquetes nuevos: pruebas E2E con Playwright.
+
+### 9. Migración a Vite y Vitest (27/12/2026)
+
+| Acción | Resultado |
+|---|---|
+| Create React App → **Vite 5** (`@vitejs/plugin-react`) | `npm run build` en **3,6 s**, sin advertencias; paquete 878 kB (198 kB gzip) |
+| `react-scripts` y `web-vitals` retirados | Se eliminaron 979 paquetes de `node_modules` |
+| JSX en archivos `.js` heredados | Plugin propio en `vite.config.js` que compila con esbuild antes del análisis de Vite |
+| Variables de entorno | `VITE_*` recomendadas; `vite.config.js` mantiene compatibilidad con `REACT_APP_*` |
+| Pruebas: Jest → **Vitest 2** + jsdom | **3 suites, 11/11 pruebas en verde** |
+| `npm run lint` | **0 errores, 0 advertencias** (se quitó un BOM residual de las pruebas) |
+| Vista previa de producción (`vite preview`) | HTTP 200 en `/`, JS, CSS y ruta SPA `/admin/home` |
+| Corrección añadida | Selector CSS inválido `#00a` cambiado por `img[id="00a"]` (aviso de minificación) |
+
+**Pendiente**: dividir el paquete con `import()` dinámico y pruebas E2E.
 
 ---
 

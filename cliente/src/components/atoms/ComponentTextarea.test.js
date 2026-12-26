@@ -1,4 +1,5 @@
 import React from 'react';
+import { vi } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
 import '@testing-library/jest-dom';
 import { ComponentTextarea } from './ComponentTextarea';
@@ -7,18 +8,18 @@ describe('ComponentTextarea', () => {
   test('muestra la etiqueta y el valor actual', () => {
     render(
       <ComponentTextarea
-        textLabel="Título del proyecto"
+        textLabel="TÃ­tulo del proyecto"
         name="tituloProyecto"
         estado={{ campo: 'Proyecto de prueba', valido: true }}
         cambiarEstado={() => {}}
       />
     );
-    expect(screen.getByText('Título del proyecto')).toBeInTheDocument();
+    expect(screen.getByText('TÃ­tulo del proyecto')).toBeInTheDocument();
     expect(screen.getByRole('textbox')).toHaveValue('Proyecto de prueba');
   });
 
   test('actualiza el estado al escribir', () => {
-    const cambiarEstado = jest.fn();
+    const cambiarEstado = vi.fn();
     render(
       <ComponentTextarea
         name="tituloProyecto"
@@ -26,7 +27,7 @@ describe('ComponentTextarea', () => {
         cambiarEstado={cambiarEstado}
       />
     );
-    fireEvent.change(screen.getByRole('textbox'), { target: { value: 'Nuevo título' } });
-    expect(cambiarEstado).toHaveBeenCalledWith({ campo: 'Nuevo título', valido: null });
+    fireEvent.change(screen.getByRole('textbox'), { target: { value: 'Nuevo tÃ­tulo' } });
+    expect(cambiarEstado).toHaveBeenCalledWith({ campo: 'Nuevo tÃ­tulo', valido: null });
   });
 });

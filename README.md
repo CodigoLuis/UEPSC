@@ -24,7 +24,7 @@ UEPSC/
 
 | Componente | Rol | Tecnologías |
 |---|---|---|
-| `cliente` | Interfaz para administradores, docentes y operadores | React 18, React Router 6, Bootstrap 5, Context API, Axios, SweetAlert2 |
+| `cliente` | Interfaz para administradores, docentes y operadores | React 18, Vite 5, React Router 6, Bootstrap 5, Context API, Axios, SweetAlert2; Vitest + Testing Library |
 | `server` | API REST, reglas de negocio, generación de reportes | Node.js, Express 4, PostgreSQL (`pg`), JWT, bcryptjs, express-validator, Multer, excel4node, PDFKit |
 | `apiPrueba` | Simula el directorio de personas de la universidad para desarrollar sin red externa | Express 4 |
 | `DB` | Base de datos `cepsc` | PostgreSQL |
@@ -89,8 +89,11 @@ Comprueba que responde: `GET http://localhost:9633/api/salud`.
 cd cliente
 Copy-Item .env.example .env
 npm.cmd install
-npm.cmd start         # http://localhost:3699
+npm.cmd run dev       # http://localhost:3699 (Vite)
 ```
+
+Otros comandos del cliente: `npm.cmd run build` (genera `dist/`), `npm.cmd run preview`
+(sirve el build en el puerto 3699), `npm.cmd test` (Vitest) y `npm.cmd run lint` (ESLint).
 
 ### Variables de entorno
 
@@ -110,11 +113,12 @@ npm.cmd start         # http://localhost:3699
 
 | Variable | Uso |
 |---|---|
-| `REACT_APP_BACK_URL` | Base de archivos y recursos (http://localhost:9633) |
-| `REACT_APP_BACK_API_URL` | Base de la API (http://localhost:9633/api) |
-| `REACT_APP_UPTOS_API_URL` | API simulada para periodos, planes, secciones y estudiantes (http://localhost:8520) |
-| `PORT` | Puerto de desarrollo de React (3699) |
+| `VITE_BACK_URL` | Base de archivos y recursos (http://localhost:9633) |
+| `VITE_BACK_API_URL` | Base de la API (http://localhost:9633/api) |
+| `VITE_UPTOS_API_URL` | API simulada para periodos, planes, secciones y estudiantes (http://localhost:8520) |
 
+> `vite.config.js` también acepta los nombres antiguos `REACT_APP_*` mediante `define`,
+> pero se recomienda `VITE_*`. El puerto 3699 está fijado en `vite.config.js`.
 > Los archivos `.env` no se suben al repositorio. Solo se versionan los `.env.example`.
 
 ---
@@ -128,11 +132,13 @@ cd server
 npm.cmd test        # node --test: 6 pruebas (seguridad y limitador de intentos)
 ```
 
-**Cliente** (Jest + Testing Library incluidos en el proyecto)
+**Cliente** (Vitest + Testing Library, sin `react-scripts`)
 
 ```powershell
 cd cliente
-$env:CI='true'; npm.cmd test -- --watchAll=false --runInBand --forceExit
+npm.cmd test        # Vitest: 3 suites, 11 pruebas
+npm.cmd run lint    # ESLint: 0 errores y 0 advertencias
+npm.cmd run build   # Vite: compilación de producción en ~4 s
 ```
 
 Resultado actual: **3 suites, 11 pruebas en verde** (`ComponentInput`,
@@ -216,14 +222,15 @@ usan parámetros (`$1`, `$2`, …), no concatenación de SQL.
 1. **Duplicación de páginas en el cliente:** hay versiones repetidas por rol
    (`userAdmin`, `userAdminSC`, `userAdminST`, `userTeacherST`). Conviene unificarlas en
    componentes por rol.
-2. **React Scripts 5 (Create React App)** está en modo mantenimiento. Migrar a Vite con
-   las mismas rutas y variables `VITE_*`.
+2. **Tamaño del paquete del cliente:** el monolito pesa ~878 kB (198 kB gzip). Conviene
+   dividir pantallas con `import()` dinámico y `manualChunks`.
 3. **Token en `localStorage`:** reduce la exposición a XSS migrando a cookie `httpOnly`
    o manteniendo el token en memoria con refresh.
 4. **Esquema de base de datos:** tiene 32 llaves foráneas declaradas; conviene revisar
    índices y planes de consulta de las consultas más pesadas.
-5. **Pruebas:** hay pruebas unitarias para las utilidades de seguridad; faltan pruebas de
-   integración de la API y pruebas de interfaz.
+5. **Pruebas:** hay 11 pruebas de interfaz del cliente y 6 unitarias del servidor; faltan
+   pruebas de integración de la API con base de datos de prueba y E2E (Playwright) en
+   dispositivo real.
 6. **Archivos públicos:** las subidas se sirven de forma estática. Si el sistema se
    despliega, conviene servirlas mediante una ruta autenticada.
 7. **Dependencias antiguas:** actualizar axios, jsonwebtoken (v9), multer (v2), pdfkit y

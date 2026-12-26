@@ -1,4 +1,5 @@
 import React from 'react';
+import { vi } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
 import '@testing-library/jest-dom';
 import { ComponentInput } from './ComponentInput';
@@ -18,7 +19,7 @@ describe('ComponentInput', () => {
   });
 
   test('llama a cambiarEstado con el nuevo valor al escribir', () => {
-    const cambiarEstado = jest.fn();
+    const cambiarEstado = vi.fn();
     render(
       <ComponentInput
         name="usuario"
@@ -30,8 +31,8 @@ describe('ComponentInput', () => {
     expect(cambiarEstado).toHaveBeenCalledWith({ campo: 'nuevo usuario', valido: null });
   });
 
-  test('marca el campo como inválido si no cumple la expresión regular', () => {
-    const cambiarEstado = jest.fn();
+  test('marca el campo como invÃ¡lido si no cumple la expresiÃ³n regular', () => {
+    const cambiarEstado = vi.fn();
     render(
       <ComponentInput
         name="correo"
@@ -44,8 +45,8 @@ describe('ComponentInput', () => {
     expect(cambiarEstado).toHaveBeenCalledWith({ campo: 'correo-malo', valido: false });
   });
 
-  test('acepta un campo válido según la expresión regular', () => {
-    const cambiarEstado = jest.fn();
+  test('acepta un campo vÃ¡lido segÃºn la expresiÃ³n regular', () => {
+    const cambiarEstado = vi.fn();
     render(
       <ComponentInput
         name="correo"
@@ -58,7 +59,7 @@ describe('ComponentInput', () => {
     expect(cambiarEstado).toHaveBeenCalledWith({ campo: 'ana@ejemplo.com', valido: true });
   });
 
-  test('muestra el estilo de error cuando el campo es inválido', () => {
+  test('muestra el estilo de error cuando el campo es invÃ¡lido', () => {
     render(
       <ComponentInput
         name="usuario"
