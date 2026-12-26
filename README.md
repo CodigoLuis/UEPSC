@@ -187,6 +187,14 @@ final de los estilos base.
 Se eliminó la restricción `min-width: 900px` del `body` que obligaba a desplazamiento
 horizontal y que además impedía detectar el modo teléfono en `Admin.js`.
 
+### Tema visual
+
+`cliente/src/styles/theme.css` (importado al final en `src/index.js`) unifica la apariencia:
+tipografía del sistema, cabecera con borde inferior, menú lateral con estado activo limpio,
+botones redondeados con transición, campos y tablas con bordes suaves, tarjetas con sombra
+ligera y diálogos de SweetAlert con esquinas redondeadas. Mantiene los colores
+institucionales (rojo `#a5060a` y azul `#1d4ed8`) y los estilos responsivos anteriores.
+
 ---
 
 ## API principal

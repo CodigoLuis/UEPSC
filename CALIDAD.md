@@ -171,6 +171,15 @@ API simulada, recorriendo todos los roles y módulos: **65 comprobaciones, 65 co
 
 **Pendiente**: dividir el paquete con `import()` dinámico y pruebas E2E.
 
+### 10. Tema visual (27/12/2026)
+
+| Acción | Resultado |
+|---|---|
+| Nuevo `cliente/src/styles/theme.css` importado tras `responsive.css` | Tipografía del sistema, botones redondeados con hover, inputs y tablas suaves, tarjetas con sombra ligera, menú activo limpio, SweetAlert redondeado |
+| Colores institucionales | Rojo `#a5060a` y azul `#1d4ed8` conservados y unificados como variables CSS |
+| Verificación | `npm run build` OK (3,8 s), Vitest **11/11**, ESLint **0/0** |
+| Revisión visual real | Login, `/admin/home` y `/admin/st/groups`: sin desborde horizontal (0 px) |
+
 ---
 
 ## Pendientes priorizados
