@@ -196,6 +196,17 @@ navegadores). Configuración en `cliente/playwright.config.cjs`; pruebas en `cli
 `webServer` de Playwright inicia automáticamente la API simulada, el servidor y el build de
 producción de Vite. Comando: `npm run test:e2e`.
 
+### 12. División del paquete por ruta (27/12/2026)
+
+| Acción | Resultado |
+|---|---|
+| 55 importaciones de páginas en `App.jsx` convertidas a `React.lazy` + `Suspense` | Cada pantalla se descarga solo al visitarla |
+| `manualChunks` en `vite.config.js` | Librerías en un único `vendor` (sin dependencias circulares) |
+| Paquete inicial | `index` 72 kB (11,8 kB gzip) + `vendor` 335 kB (106,9 kB gzip), frente a 878 kB antes |
+| Total de chunks JS | 72 archivos; ninguna ruta individual pesa más de 49 kB |
+| `npm run build` | Correcto en 3,7 s, sin advertencias |
+| Verificación posterior | Vitest **11/11**, ESLint **0/0**, Playwright **4/4**, sin desborde en móvil |
+
 ---
 
 ## Pendientes priorizados

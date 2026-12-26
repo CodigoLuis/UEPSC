@@ -1,3 +1,4 @@
+import { lazy, Suspense } from "react";
 import {
   BrowserRouter as Router,
   Routes,
@@ -23,35 +24,38 @@ import OperatorAuthenticationState from './contexts/operatorAuthentication/opera
 import ProtectedRoute from "./routes/ProtectedRoute";
 import ProtectedRouteOperator from "./routes/ProtectedRouteOperator";
 
+// Carga diferida por ruta: cada pantalla se descarga cuando se visita.
+const pagina = (cargar, nombre) => lazy(() => cargar().then((modulo) => ({ default: modulo[nombre] })));
+
 // Inicio  Las primeras vista del comienzo
 
-import { Beginning } from './pages/beginning/Beginning';
-import { Login } from './pages/beginning/Login';
-import { ShowProjectsST } from './pages/beginning/ShowProjectsST';
-import { ShowProjectsSC } from './pages/beginning/ShowProjectsSC';
+const Beginning = pagina(() => import('./pages/beginning/Beginning'), 'Beginning');
+const Login = pagina(() => import('./pages/beginning/Login'), 'Login');
+const ShowProjectsST = pagina(() => import('./pages/beginning/ShowProjectsST'), 'ShowProjectsST');
+const ShowProjectsSC = pagina(() => import('./pages/beginning/ShowProjectsSC'), 'ShowProjectsSC');
 
 // Fin  Las primeras vista del comienzo
 
 // Inicio del operador 
-import { AdminOperator } from './pages/operator/AdminOperator';
-import { OperadorLogin } from './pages/operator/OperadorLogin';
-import { CreateUserOperator } from './pages/operator/CreateUserOperator';
+const AdminOperator = pagina(() => import('./pages/operator/AdminOperator'), 'AdminOperator');
+const OperadorLogin = pagina(() => import('./pages/operator/OperadorLogin'), 'OperadorLogin');
+const CreateUserOperator = pagina(() => import('./pages/operator/CreateUserOperator'), 'CreateUserOperator');
 
 // Fin del operador
 
 
 // Inicio ProfesorST 
 
-import { TeacherST } from "./pages/userTeacherST/TeacherST";
-import { HomeST2 } from "./pages/userTeacherST/HomeST2";
+const TeacherST = pagina(() => import('./pages/userTeacherST/TeacherST'), 'TeacherST');
+const HomeST2 = pagina(() => import('./pages/userTeacherST/HomeST2'), 'HomeST2');
 
-import { GroupsST3 } from "./pages/userTeacherST/GroupsST3";
-import { CreateGroupST3 } from "./pages/userTeacherST/CreateGroupST3";
-import { RegisterProjectST3 } from "./pages/userTeacherST/RegisterProjectST3";
-import { AdvanceST3 } from "./pages/userTeacherST/AdvanceST3";
+const GroupsST3 = pagina(() => import('./pages/userTeacherST/GroupsST3'), 'GroupsST3');
+const CreateGroupST3 = pagina(() => import('./pages/userTeacherST/CreateGroupST3'), 'CreateGroupST3');
+const RegisterProjectST3 = pagina(() => import('./pages/userTeacherST/RegisterProjectST3'), 'RegisterProjectST3');
+const AdvanceST3 = pagina(() => import('./pages/userTeacherST/AdvanceST3'), 'AdvanceST3');
 
-import { ProjectST3 } from "./pages/userTeacherST/ProjectST3";
-import { ProjectSC03 } from "./pages/userTeacherST/ProjectSC03";
+const ProjectST3 = pagina(() => import('./pages/userTeacherST/ProjectST3'), 'ProjectST3');
+const ProjectSC03 = pagina(() => import('./pages/userTeacherST/ProjectSC03'), 'ProjectSC03');
 
 
 // Fin ProfesorST 
@@ -59,42 +63,42 @@ import { ProjectSC03 } from "./pages/userTeacherST/ProjectSC03";
 
 // Inicio AdminST 
 
-import { AdminST } from "./pages/userAdminST/AdminST";
-import { HomeST } from "./pages/userAdminST/HomeST";
+const AdminST = pagina(() => import('./pages/userAdminST/AdminST'), 'AdminST');
+const HomeST = pagina(() => import('./pages/userAdminST/HomeST'), 'HomeST');
 
-import { GroupsST2 } from "./pages/userAdminST/GroupsST2";
-import { CreateGroupST2 } from "./pages/userAdminST/CreateGroupST2";
-import { RegisterProjectST2 } from "./pages/userAdminST/RegisterProjectST2";
-import { AdvanceST2 } from "./pages/userAdminST/AdvanceST2";
-import { DefendingST2 } from "./pages/userAdminST/DefendingST2";
+const GroupsST2 = pagina(() => import('./pages/userAdminST/GroupsST2'), 'GroupsST2');
+const CreateGroupST2 = pagina(() => import('./pages/userAdminST/CreateGroupST2'), 'CreateGroupST2');
+const RegisterProjectST2 = pagina(() => import('./pages/userAdminST/RegisterProjectST2'), 'RegisterProjectST2');
+const AdvanceST2 = pagina(() => import('./pages/userAdminST/AdvanceST2'), 'AdvanceST2');
+const DefendingST2 = pagina(() => import('./pages/userAdminST/DefendingST2'), 'DefendingST2');
 
-import { ProjectST2 } from "./pages/userAdminST/ProjectST2";
-import { ProjectSC02 } from "./pages/userAdminST/ProjectSC02";
+const ProjectST2 = pagina(() => import('./pages/userAdminST/ProjectST2'), 'ProjectST2');
+const ProjectSC02 = pagina(() => import('./pages/userAdminST/ProjectSC02'), 'ProjectSC02');
 
-import { RegisterEntireProjectST2 } from "./pages/userAdminST/RegisterEntireProjectST2";
-import { StatusProjectST2 } from "./pages/userAdminST/StatusProjectST2";
+const RegisterEntireProjectST2 = pagina(() => import('./pages/userAdminST/RegisterEntireProjectST2'), 'RegisterEntireProjectST2');
+const StatusProjectST2 = pagina(() => import('./pages/userAdminST/StatusProjectST2'), 'StatusProjectST2');
 // reportes
-import { ReportsST2 } from "./pages/userAdminST/ReportsST2";
+const ReportsST2 = pagina(() => import('./pages/userAdminST/ReportsST2'), 'ReportsST2');
 
 // Fin AdminST 
 
 
 // Inicio AdminSC
 
-import { AdminSC } from "./pages/userAdminSC/AdminSC";
-import { HomeSC } from "./pages/userAdminSC/HomeSC";
+const AdminSC = pagina(() => import('./pages/userAdminSC/AdminSC'), 'AdminSC');
+const HomeSC = pagina(() => import('./pages/userAdminSC/HomeSC'), 'HomeSC');
 
-import { GroupsSC2 } from "./pages/userAdminSC/GroupsSC2";
-import { CreateGroupSC2 } from "./pages/userAdminSC/CreateGroupSC2";
+const GroupsSC2 = pagina(() => import('./pages/userAdminSC/GroupsSC2'), 'GroupsSC2');
+const CreateGroupSC2 = pagina(() => import('./pages/userAdminSC/CreateGroupSC2'), 'CreateGroupSC2');
 
-import { ProjectSC2 } from "./pages/userAdminSC/ProjectSC2";
-import { ProjectST02 } from "./pages/userAdminSC/ProjectST02"; 
+const ProjectSC2 = pagina(() => import('./pages/userAdminSC/ProjectSC2'), 'ProjectSC2');
+const ProjectST02 = pagina(() => import('./pages/userAdminSC/ProjectST02'), 'ProjectST02'); 
 
-import { RegisterProjectSC2 } from "./pages/userAdminSC/RegisterProjectSC2";
-import { FinalizeSC2 } from "./pages/userAdminSC/FinalizeSC2";
-import { RecognitionSC2 } from "./pages/userAdminSC/RecognitionSC2";
+const RegisterProjectSC2 = pagina(() => import('./pages/userAdminSC/RegisterProjectSC2'), 'RegisterProjectSC2');
+const FinalizeSC2 = pagina(() => import('./pages/userAdminSC/FinalizeSC2'), 'FinalizeSC2');
+const RecognitionSC2 = pagina(() => import('./pages/userAdminSC/RecognitionSC2'), 'RecognitionSC2');
 // reportes
-import { ReportsSC2 } from "./pages/userAdminSC/ReportsSC2";
+const ReportsSC2 = pagina(() => import('./pages/userAdminSC/ReportsSC2'), 'ReportsSC2');
 
 
 // Fin AdminSC
@@ -102,30 +106,30 @@ import { ReportsSC2 } from "./pages/userAdminSC/ReportsSC2";
 
 // Inicio Admin 
 
-import { Admin } from "./pages/userAdmin/Admin";
-import { Home } from './pages/userAdmin/Home';
+const Admin = pagina(() => import('./pages/userAdmin/Admin'), 'Admin');
+const Home = pagina(() => import('./pages/userAdmin/Home'), 'Home');
 
 // Proyecto ST 
-import { GroupsST } from "./pages/userAdmin/st/GroupsST";
-import { CreateGroupST } from "./pages/userAdmin/st/CreateGroupST";
-import { RegisterProjectST } from "./pages/userAdmin/st/RegisterProjectST";
-import { AdvanceST } from "./pages/userAdmin/st/AdvanceST";
-import { DefendingST } from "./pages/userAdmin/st/DefendingST";
-import { ProjectST } from "./pages/userAdmin/st/ProjectST";
-import { RegisterEntireProjectST } from "./pages/userAdmin/st/RegisterEntireProjectST";
-import { StatusProjectST } from "./pages/userAdmin/st/StatusProjectST";
+const GroupsST = pagina(() => import('./pages/userAdmin/st/GroupsST'), 'GroupsST');
+const CreateGroupST = pagina(() => import('./pages/userAdmin/st/CreateGroupST'), 'CreateGroupST');
+const RegisterProjectST = pagina(() => import('./pages/userAdmin/st/RegisterProjectST'), 'RegisterProjectST');
+const AdvanceST = pagina(() => import('./pages/userAdmin/st/AdvanceST'), 'AdvanceST');
+const DefendingST = pagina(() => import('./pages/userAdmin/st/DefendingST'), 'DefendingST');
+const ProjectST = pagina(() => import('./pages/userAdmin/st/ProjectST'), 'ProjectST');
+const RegisterEntireProjectST = pagina(() => import('./pages/userAdmin/st/RegisterEntireProjectST'), 'RegisterEntireProjectST');
+const StatusProjectST = pagina(() => import('./pages/userAdmin/st/StatusProjectST'), 'StatusProjectST');
 
 // Proyecto SC
-import { GroupsSC } from "./pages/userAdmin/sc/GroupsSC";
-import { CreateGroupSC } from "./pages/userAdmin/sc/CreateGroupSC";
-import { ProjectSC } from "./pages/userAdmin/sc/ProjectSC";
-import { RegisterProjectSC } from "./pages/userAdmin/sc/RegisterProjectSC";
-import { FinalizeSC } from "./pages/userAdmin/sc/FinalizeSC";
-import { RecognitionSC } from "./pages/userAdmin/sc/RecognitionSC";
+const GroupsSC = pagina(() => import('./pages/userAdmin/sc/GroupsSC'), 'GroupsSC');
+const CreateGroupSC = pagina(() => import('./pages/userAdmin/sc/CreateGroupSC'), 'CreateGroupSC');
+const ProjectSC = pagina(() => import('./pages/userAdmin/sc/ProjectSC'), 'ProjectSC');
+const RegisterProjectSC = pagina(() => import('./pages/userAdmin/sc/RegisterProjectSC'), 'RegisterProjectSC');
+const FinalizeSC = pagina(() => import('./pages/userAdmin/sc/FinalizeSC'), 'FinalizeSC');
+const RecognitionSC = pagina(() => import('./pages/userAdmin/sc/RecognitionSC'), 'RecognitionSC');
 
 // Reports
-import { ReportsST } from "./pages/userAdmin/reports/ReportsST";
-import { ReportsSC } from "./pages/userAdmin/reports/ReportsSC";
+const ReportsST = pagina(() => import('./pages/userAdmin/reports/ReportsST'), 'ReportsST');
+const ReportsSC = pagina(() => import('./pages/userAdmin/reports/ReportsSC'), 'ReportsSC');
 
 // Fin Admin
 
@@ -148,6 +152,8 @@ const App = () => {
                       <TheOptionsState>
 
                         <ReportsState>
+
+                          <Suspense fallback={<div className="text-center p-5">Cargando…</div>}>
 
                           <Routes>
 
@@ -256,6 +262,8 @@ const App = () => {
                             <Route path="*" element={<p>There's nothing here: 404!</p>} />
 
                           </Routes>
+
+                          </Suspense>
 
                         </ReportsState>
 

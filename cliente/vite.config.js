@@ -54,9 +54,17 @@ export default defineConfig(({ mode }) => {
       host: 'localhost',
     },
     build: {
-      // El monolito actual pesa ~880 kB (198 kB gzip). Se sube el aviso mientras
-      // se planifica dividir pantallas con import() dinámico.
-      chunkSizeWarningLimit: 1000,
+      // Las pantallas ya se cargan con import() dinámico; el resto se reparte en
+      // chunks de librerías para que el paquete inicial sea pequeño.
+      rollupOptions: {
+        output: {
+          // Un único chunk de librerías evita dependencias circulares entre chunks
+          manualChunks(id) {
+            if (id.includes('node_modules')) return 'vendor';
+            return undefined;
+          },
+        },
+      },
     },
     test: {
       globals: true,

@@ -235,8 +235,9 @@ usan parámetros (`$1`, `$2`, …), no concatenación de SQL.
 1. **Duplicación de páginas en el cliente:** hay versiones repetidas por rol
    (`userAdmin`, `userAdminSC`, `userAdminST`, `userTeacherST`). Conviene unificarlas en
    componentes por rol.
-2. **Tamaño del paquete del cliente:** el monolito pesa ~878 kB (198 kB gzip). Conviene
-   dividir pantallas con `import()` dinámico y `manualChunks`.
+2. **Paquete del cliente:** dividido por ruta con `import()` dinámico. La carga inicial pasó
+   de 878 kB (198 kB gzip) a 72 kB + 335 kB de librerías (118 kB gzip) repartidas en 72
+   chunks. Se puede añadir prefetch de las rutas más usadas.
 3. **Token en `localStorage`:** reduce la exposición a XSS migrando a cookie `httpOnly`
    o manteniendo el token en memoria con refresh.
 4. **Esquema de base de datos:** tiene 32 llaves foráneas declaradas; conviene revisar
